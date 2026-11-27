@@ -1,0 +1,168 @@
+---
+title: 1. Arduino, UNO Q & App Lab
+---
+
+# Session 1: Arduino, UNO Q & App Lab (35 min)
+
+Meet the board and the tool you will use all day, then make the board do something: **Blink** an LED, then control it **from a web page**.
+
+---
+
+## What is Arduino?
+
+**Arduino** makes open source boards and software that let anyone build electronics projects. You write a small program called a **sketch**, upload it, and the board reads sensors and controls things like LEDs and motors.
+
+---
+
+## The Arduino UNO Q
+
+**From blink to think.** The UNO Q puts a Linux computer and a real-time Arduino microcontroller on one classic UNO-sized board.
+
+<img src={require('@site/static/img/arduino/uno-q-board.png').default} alt="Arduino UNO Q" style={{maxWidth: '520px', width: '100%', display: 'block', margin: '1rem auto'}} />
+
+| Spec | Arduino UNO Q |
+|---|---|
+| **Linux brain (MPU)** | Qualcomm Dragonwing QRB2210: 4× Arm Cortex-A53 @ 2.0 GHz, Adreno GPU |
+| **Real-time brain (MCU)** | STM32U585: low-power, controls the hardware |
+| **Memory** | 2 GB or 4 GB RAM, 16 GB eMMC storage (no SD card) |
+| **AI engine** | GPU + DSP + ISP, built in for edge vision and audio |
+| **Wireless** | Wi-Fi 5 dual-band (2.4/5 GHz), Bluetooth 5.1 |
+| **On board** | 8×13 LED matrix, 4 RGB LEDs, Qwiic connector, USB-C |
+| **Software** | Debian Linux, Arduino App Lab (Python + sketches) |
+| **Form factor** | Classic UNO: works with UNO shields |
+
+Source: [arduino.cc/product-uno-q](https://www.arduino.cc/product-uno-q/)
+
+![Arduino UNO Q board architecture: Qualcomm QRB2210, STM32U585, LPDDR4 RAM, eMMC, WCBN3536A Wi-Fi/Bluetooth, ANX7625, PM4125](/img/arduino/architecture.png)
+
+### Two brains, one board
+
+| Side | What it is | What it runs | Good at |
+|---|---|---|---|
+| **Linux (MPU)** | A small Linux computer | Python and **Bricks** | AI models, camera, web pages, internet |
+| **Microcontroller (MCU)** | A classic Arduino | The Arduino sketch | LEDs, buzzers, motors, sensors, real-time control |
+
+The two sides talk through the **Bridge**: Python can call a function in the sketch.
+
+```
+  Linux side (Python)  ⇄  Bridge  ⇄  Microcontroller (sketch)  →  LED
+```
+
+![The Bridge: the sketch provides a function with Bridge.provide, Python calls it with Bridge.call](/img/app-lab/bridge.png)
+
+---
+
+## Arduino App Lab
+
+**Arduino App Lab** is the desktop app you use to program the UNO Q.
+
+![Arduino App Lab: the Inspirations list and the App editor](/img/app-lab/app-lab.png)
+
+One **App** contains everything:
+
+| Part | What it does |
+|---|---|
+| `python/main.py` | Python code, runs on the Linux side |
+| `sketch/sketch.ino` | Arduino sketch, runs on the microcontroller |
+| **Bricks** | Ready-made building blocks: AI models, web UI, cloud, Telegram… |
+| `app.yaml` | The list of Bricks the App uses |
+
+![Inside an App: Python and Bricks on the Linux side, the sketch on the microcontroller, sensors and LEDs on the board](/img/app-lab/app-structure.png)
+
+---
+
+## Two Ways to Use the UNO Q
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', margin: '1rem 0'}}>
+  <div>
+    <img src={require('@site/static/img/arduino/mode-pc-illus.jpg').default} alt="PC Hosted Mode: UNO Q connected to a laptop running App Lab over USB-C" style={{borderRadius: '12px', background: '#fff', padding: '8px'}} />
+    <p><b>PC Hosted Mode</b> (direct computer access) ✅ <i>used today</i><br/>App Lab runs on your <b>laptop</b>, and the UNO Q is connected over <b>USB-C</b> or over the <b>network</b>.</p>
+  </div>
+  <div>
+    <img src={require('@site/static/img/arduino/mode-sbc-illus.jpg').default} alt="Single-Board Computer Mode: UNO Q with monitor, keyboard and mouse through a USB-C hub" style={{borderRadius: '12px', background: '#fff', padding: '8px'}} />
+    <p><b>Single-Board Computer Mode</b> (desktop mode) <i>not used today</i><br/>The UNO Q <b>is</b> the computer: monitor, keyboard and mouse plug in through a USB-C hub, and App Lab runs on the board.</p>
+  </div>
+</div>
+
+<small>Images: Arduino</small>
+
+Today we always use **direct computer access**, in two setups.
+
+### Setup A: Direct USB (Blink, Blink LED with UI)
+
+One USB-C cable from your laptop to the UNO Q powers and programs the board. This is all you need for the LED sessions.
+
+![Setup A: laptop connected to the UNO Q with one USB-C cable](/img/setup/mode-usb.svg)
+
+### Setup B: Network + USB hub (camera sessions)
+
+The UNO Q has **only one USB-C port**. To plug in the USB camera, that port goes to a **USB-C hub**. The hub powers the board and connects the camera, so your laptop reaches the UNO Q over **Wi-Fi** instead of a cable.
+
+![Setup B: laptop on Wi-Fi, UNO Q connected to a powered USB-C hub with the power adapter and USB camera](/img/setup/mode-network-hub.svg)
+
+You switch to Setup B in [Session 2](/intro-to-ai#switch-to-setup-b-network--usb-hub).
+
+---
+
+## Step 1: Connect the board (Setup A)
+
+1. Open **Arduino App Lab** on your laptop.
+2. Plug the UNO Q into your laptop with the USB-C cable.
+3. Wait until App Lab shows the board as connected.
+4. If App Lab asks to **update** the board, click **Skip**.
+5. Sign in with your **Arduino** account.
+6. If App Lab asks you to set a **board password** and **Wi-Fi network**, do it now and write the password down. You need both for Setup B.
+
+:::tip
+Board not detected? Try a different USB-C cable (many are charge-only), then a different USB port, then restart App Lab.
+:::
+
+---
+
+## Step 2: Blink
+
+1. In the left sidebar, open **Learn and explore** → **Inspirations** → **Blink LED from Python**.
+
+2. Click **Run** (top right) and wait for the App to upload.
+
+   ![Clicking Run on the Blink LED App](/img/app-lab/blink-run.gif)
+
+3. The LED on the board turns on for one second, then off for one second.
+
+   ![The red LED on the UNO Q blinking](/img/app-lab/blinking-led.gif)
+
+4. The **Console** at the bottom shows what the App is doing. Use it whenever something doesn't work.
+
+   ![App Lab Console with the App launch, Python and Serial Monitor tabs](/img/app-lab/console.png)
+
+Open `python/main.py`: Python switches the LED on and off every second, and tells the sketch to do it over the **Bridge**.
+
+---
+
+## Task: Blink LED with UI
+
+Now control the same LED **from a web page** served by the UNO Q. No code changes needed.
+
+1. Open **Learn and explore** → **Inspirations** → **Blink LED with UI**.
+
+   ![App Lab Inspirations with Blink LED with UI highlighted](/img/app-lab/inspirations-blink-ui.png)
+
+2. Click **Run** and wait for the App to start.
+3. Open the web page link App Lab shows.
+4. Click the button on the page: the LED on the board turns on and off.
+
+```
+  Browser button  →  Web UI Brick (Python)  →  Bridge  →  sketch  →  💡 LED
+```
+
+This is the same structure every AI App uses today: a web page, Python with Bricks, and the sketch.
+
+---
+
+## Your Turn
+
+- [ ] App Lab shows the UNO Q as connected.
+- [ ] **Blink LED from Python** runs on the board.
+- [ ] **Blink LED with UI**: the button on the web page switches the LED.
+
+Next: [Intro to AI](/intro-to-ai)

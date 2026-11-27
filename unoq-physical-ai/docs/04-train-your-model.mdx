@@ -1,0 +1,146 @@
+---
+title: 4. Train Your Own Model
+---
+
+# Session 4: Train Your Own Model (70 min)
+
+Build an **image classifier** that recognises one object of your choice, then run it on the UNO Q.
+
+```
+  Collect photos  →  Create impulse  →  Train  →  Test  →  App Lab Brick  →  Run on the UNO Q
+```
+
+---
+
+## Pick Your Object
+
+Choose **one** object you have on the table: a cup, a pen, a phone, your hand…
+
+You will create **two classes**:
+
+| Class name | What the photos show |
+|---|---|
+| Your object, for example `cup` | The object in front of the camera |
+| `background` | The same scene with **nothing** in it |
+
+:::warning[Name the empty class exactly `background`]
+The Session 5 App turns the LED on for any class **except** `background`. If you use another name, the LED stays on all the time.
+:::
+
+---
+
+## Step 1: Create a project
+
+1. Go to **[studio.edgeimpulse.com](https://studio.edgeimpulse.com)** and log in.
+2. Click **Create new project**, give it a name (for example `uno-q-cup`), and open it.
+
+![Edge Impulse: Create new project](/img/edge-impulse/new-project.png)
+
+---
+
+## Step 2: Collect data
+
+1. Open **Data acquisition**.
+2. Click **Connect a device** (or the phone icon). A QR code appears.
+
+   ![Connect a device: scan this QR code with your phone](/img/edge-impulse/phone-qr.png)
+
+3. Scan the QR code with your phone camera and open the link. The phone shows **Connected**.
+
+   <img src={require('@site/static/img/edge-impulse/phone-connected.png').default} alt="Phone connected to Edge Impulse" style={{maxWidth: '260px'}} />
+
+4. On your phone, set the label to your object (for example `cup`) and take **about 40 photos**: different angles, distances and backgrounds.
+5. Change the label to `background` and take **about 40 photos** of the same places without the object.
+6. Back in Studio, check both labels appear in the list.
+
+   ![Data acquisition: collected images with their labels](/img/edge-impulse/data-acquisition.png)
+
+:::tip
+Variety beats quantity. Move the object around, change the lighting, and include some photos from the USB camera's height.
+:::
+
+---
+
+## Step 3: Create the impulse
+
+1. Open **Impulse design** → **Create impulse**.
+2. **Image data**: set the size to **96 × 96**.
+3. Click **Add a processing block** → **Image**.
+4. Click **Add a learning block** → **Transfer Learning (Images)**.
+5. Click **Save Impulse**.
+
+   ![Create impulse: Image data 96×96, Image processing block, Transfer Learning (Images) block](/img/edge-impulse/create-impulse.png)
+
+6. Open **Image** (under Impulse design). Keep **Color depth: RGB** and click **Save parameters**.
+
+   ![Image block parameters with Save parameters](/img/edge-impulse/image-parameters.png)
+
+7. Click **Generate features** and wait. The **Feature explorer** shows your photos as dots: your object and `background` should form separate groups.
+
+   <img src={require('@site/static/img/edge-impulse/feature-explorer.png').default} alt="Feature explorer: each dot is one photo, coloured by label" style={{maxWidth: '480px'}} />
+
+---
+
+## Step 4: Train
+
+1. Open **Transfer learning**.
+2. Keep the default settings and click **Save & train**.
+3. Wait 1–3 minutes. Look at the **accuracy** and the **confusion matrix**.
+
+   <img src={require('@site/static/img/edge-impulse/training-results.png').default} alt="Training results: accuracy, loss, confusion matrix and on-device performance" style={{maxWidth: '420px'}} />
+
+Aim for **85% or more**. If it's lower, add more varied photos and train again.
+
+---
+
+## Step 5: Test
+
+1. Open **Model testing** and click **Classify all**. Edge Impulse checks the model on photos it has never seen.
+
+   ![Model testing: results for each test photo and the overall accuracy](/img/edge-impulse/model-testing.png)
+
+2. Open **Live classification** and point your phone at the object, then at the empty scene.
+3. Watch the result switch between your object and `background`.
+
+---
+
+## Step 6: Run it on the UNO Q
+
+### 6a. Import the App
+
+**[Download `edge-ai-classifier.zip`](pathname:///apps/edge-ai-classifier.zip)**
+
+1. In App Lab, open **Apps**, click the arrow on **Create new App**, and choose **Import or install App**.
+
+   ![App Lab Apps page: Create new App menu with Import or install App highlighted](/img/app-lab/import-app.png)
+
+2. Select `edge-ai-classifier.zip` and click **Open**.
+3. **Edge AI Classifier** appears in **My Apps**. Open it.
+
+### 6b. Select your model in the Brick
+
+1. In the left panel, under **Bricks**, click **Video Image Classification**.
+2. Open the **AI Models** tab.
+
+   ![A Brick's AI Models tab in App Lab (shown here on the Video Object Detection Brick)](/img/app-lab/ai-models-tab.png)
+3. Sign in with your **Arduino** account, then **Connect to Edge Impulse**.
+4. Find your project's model and click **Download**. Wait until it finishes.
+5. Open **Brick Configuration**, select your model, and click **Save**.
+
+### 6c. Run
+
+1. Check you are in **Setup B**: the camera is on the hub and App Lab is connected over the network.
+2. Click **Run** and open the web page link.
+3. Show the object to the camera, then take it away.
+
+The **Recent detections** list shows your labels with their confidence, computed on the UNO Q.
+
+---
+
+## Your Turn
+
+- [ ] Your model has two classes: your object and `background`.
+- [ ] Accuracy is 85% or more.
+- [ ] The Edge AI Classifier App runs **your** model on the UNO Q.
+
+Next: [LED Alert](/led-alert)

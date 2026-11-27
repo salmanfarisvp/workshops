@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Open Sans, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="900" height="300" rx="20" fill="#F4F7F7"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1d1d1d">Setup A · Direct USB (Blink, Blink LED with UI)</text>
+  <!-- laptop -->
+  <rect x="70" y="100" width="200" height="120" rx="12" fill="#FFFFFF" stroke="#1d1d1d" stroke-width="3"/>
+  <rect x="90" y="118" width="160" height="84" rx="6" fill="#ffffff" stroke="#DAE3E3" stroke-width="2"/>
+  <text x="170" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#008184">App Lab</text>
+  <rect x="45" y="220" width="250" height="14" rx="7" fill="#1d1d1d"/>
+  <text x="170" y="268" text-anchor="middle" font-size="20" fill="#1d1d1d" font-weight="700">Laptop</text>
+  <!-- cable -->
+  <path d="M295 170 C 400 170, 480 170, 600 170" fill="none" stroke="#008184" stroke-width="7" stroke-linecap="round"/>
+  <rect x="405" y="140" width="110" height="34" rx="17" fill="#008184"/>
+  <text x="460" y="163" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">USB-C data</text>
+  <text x="460" y="210" text-anchor="middle" font-size="16" fill="#5b5b5b">power + programming</text>
+  <!-- uno q -->
+  <rect x="600" y="110" width="220" height="120" rx="12" fill="#1C3D5A"/>
+  <rect x="610" y="155" width="14" height="30" rx="4" fill="#c9cfd2"/>
+  <circle cx="790" cy="135" r="9" fill="#ff4d4d"/>
+  <text x="790" y="160" text-anchor="middle" font-size="13" fill="#fff">LED</text>
+  <text x="710" y="178" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">UNO Q</text>
+  <text x="710" y="268" text-anchor="middle" font-size="20" fill="#1d1d1d" font-weight="700">Arduino UNO Q</text>
+</svg>

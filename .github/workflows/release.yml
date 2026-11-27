@@ -1,0 +1,92 @@
+name: Release and deploy
+
+# Push a tag like v1.0.0 to build the site, publish it to GitHub Pages
+# (salmanfarisvp.com/workshops/) and create a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        working-directory: unoq-physical-ai
+        run: bun install --frozen-lockfile
+
+      - name: Build site (also zips the App Lab Apps)
+        working-directory: unoq-physical-ai
+        run: bun run build
+
+      - name: Assemble Pages site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R unoq-physical-ai/build _site/unoq-physical-ai
+          touch _site/.nojekyll
+
+      - name: Package release assets
+        run: |
+          mkdir -p dist
+          cp unoq-physical-ai/static/apps/*.zip dist/
+          cp unoq-physical-ai/static/slides/one-day/index.html dist/unoq-physical-ai-slides.html
+          (cd _site && zip -qr ../dist/unoq-physical-ai-site.zip .)
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: dist
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          NOTES="release-notes/${TAG}.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$TAG" dist/* --title "$TAG: UNO Q Physical AI Workshop" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" dist/* --title "$TAG" --generate-notes
+          fi
