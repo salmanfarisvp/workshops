@@ -10,4 +10,6 @@ Hands-on workshop material by Salman Faris. Each folder is a self-contained work
 
 ## Releases
 
-Push a tag like `v1.0.0` to build the site, publish it to GitHub Pages and create a GitHub Release with the App zips and slides. Release notes live in `release-notes/<tag>.md`.
+Releases use **CalVer: `YY.MM.MINOR`**. The first release in a month is `.0`, then `.1`, `.2`… (for example `26.11.0`, `26.11.1`, then `26.12.0`).
+
+Push a tag such as `26.11.0` to build the site, publish it to GitHub Pages and create a GitHub Release with the App zips and slides. Release notes live in `release-notes/<tag>.md`.
