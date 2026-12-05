@@ -5,7 +5,7 @@ title: "Take-Home: Intruder Alert"
 # Take-Home Project: Smart Camera Intruder Alert
 
 :::info[Not part of the workshop day]
-This is an extra project to try at home or after the workshop, at your own pace (about 45 min). It builds on everything from Sessions 1–5.
+This is an extra project to try at home or after the workshop, at your own pace (about 45 min). It builds on everything from Sessions 1–4.
 :::
 
 Put everything together: the camera spots a **person**, the board sounds a local alert, and you get a **photo on Telegram**.
@@ -43,7 +43,7 @@ The App uses a ready-made **person classification** model, so you don't need to 
 ## What You Need
 
 - A free **Telegram** account on your phone. Sign-up uses an SMS code.
-- Arduino UNO Q in **Setup B**: camera on the hub, board on **Wi-Fi** (Telegram needs internet)
+- Arduino UNO Q on the **Network connection**: camera on the hub, board on **Wi-Fi** (Telegram needs internet)
 - USB camera
 - Optional: a buzzer, **+** to pin **D10** and **−** to **GND**. Without it, the built-in LED is your alert.
 - Your phone with Telegram
@@ -90,7 +90,7 @@ The token is **not** stored in `main.py`. App Lab keeps it in the Telegram Bot B
 
 ## Step 4: Run and register your chat
 
-1. Check you are in **Setup B**: camera on the hub, UNO Q on Wi-Fi.
+1. Check you are on the **Network connection**: camera on the hub, UNO Q on Wi-Fi.
 2. Click **Run** and open the web page link to see the camera and the results.
 3. In Telegram, open **your** bot (not BotFather) and send `/start`.
 4. The bot replies that this chat is registered for alerts.
@@ -159,13 +159,13 @@ void setup() {
 void loop() {}   // nothing here: the sketch only reacts when Python calls it
 ```
 
-It is the [Session 5](/led-alert) pattern (model → Python → Bridge → sketch) with one more action: a Telegram photo.
+It is the [Session 4](/led-alert) pattern (model → Python → Bridge → sketch) with one more action: a Telegram photo.
 
 ---
 
 ## Use Your Own Model (Optional)
 
-Want the alert to fire on something else, like your object from [Session 4](/train-your-model)?
+Want the alert to fire on something else, like your object from [Session 3](/train-your-model)?
 
 1. Click the **Video Image Classification** Brick → **AI Models** → **Download** your model.
 2. Open **Brick Configuration**, select your model, and click **Save**.
@@ -206,3 +206,35 @@ Want the alert to fire on something else, like your object from [Session 4](/tra
 - [ ] You get a Telegram photo when you step in front of the camera.
 - [ ] The LED (and buzzer) turns on with the alert and off when you leave.
 - [ ] `/stop` stops the alerts and `/start` brings them back.
+
+---
+
+## More Challenges
+
+Two more changes to the **Edge AI LED Alert** App from Session 4.
+
+### Measure how fast the model runs
+
+Add this to `main.py` and watch the **Python** tab in the Console:
+
+```python
+import time
+last_time = time.monotonic()
+
+def on_results(classifications: dict):
+    global last_time
+    now = time.monotonic()
+    print(f"{(now - last_time) * 1000:.0f} ms since the last result")
+    last_time = now
+    ...  # the rest of the function as before
+```
+
+Then change `debounce_sec=0.5` to `0.1` and run again. What changes? Compare with the on-device performance estimate in Edge Impulse.
+
+### React to one class only
+
+Add a third class in Edge Impulse (for example `pen`), train again, and download the new model. Then make the LED turn on **only** for `cup`:
+
+```python
+set_led("cup" in classifications)
+```

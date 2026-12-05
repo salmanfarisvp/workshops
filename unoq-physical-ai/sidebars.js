@@ -12,7 +12,6 @@ const sidebars = {
       items: [
         'arduino-uno-q',
         'intro-to-ai',
-        'edge-impulse',
         'train-your-model',
         'led-alert',
       ],

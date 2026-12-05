@@ -8,10 +8,10 @@ import Slides from '@site/src/components/Slides';
 
 # UNO Q Physical AI Workshop
 
-A one-day, hands-on workshop (3–4 hours). You start with an **Arduino UNO Q** straight out of the box and finish with a board that runs **your own Edge Impulse model** and reacts to what its camera sees.
+A hands-on workshop (about 3½ hours). You start with an **Arduino UNO Q** straight out of the box and finish with a board that runs **your own Edge Impulse model** and switches an LED when its camera sees your object.
 
 ```
-  Arduino + UNO Q  →  Intro to AI  →  Edge Impulse  →  Train your model  →  LED alert
+  Meet the UNO Q  →  Run an AI model  →  Train your own model  →  Make it act
 ```
 
 <Slides />
@@ -26,27 +26,25 @@ Install App Lab and create your accounts **before the workshop**: see **[Before 
 
 | # | Session | You will |
 |---|---|---|
-| 1 | [Arduino, UNO Q & App Lab](/arduino-uno-q) | Run **Blink** and control the LED from a **web page** |
-| 2 | [Intro to AI](/intro-to-ai) | Run a ready-made **object detection** model on the UNO Q camera |
-| 3 | [Intro to Edge Impulse](/edge-impulse) | See how a model is made: collect → train → deploy |
-| 4 | [Train Your Own Model](/train-your-model) | Build an image classifier in Edge Impulse and run it on the UNO Q |
-| 5 | [LED Alert](/led-alert) | Turn on the LED when your model sees something, then change the code |
+| 1 | [Meet the UNO Q](/arduino-uno-q) | Blink the LED, then control it from a web page |
+| 2 | [Run an AI Model](/intro-to-ai) | Connect the camera and run a ready-made object detection example |
+| 3 | [Train Your Own Model](/train-your-model) | Build an image classifier in Edge Impulse and run it on the UNO Q |
+| 4 | [Make It Act](/led-alert) | See how a prediction turns on the LED, and change the code |
 
 After the workshop: the [Take-Home Project](/take-home) adds a person detector that sends a Telegram photo.
 
 ---
 
-## Schedule (about 3¾ hours)
+## Schedule
 
-| Time | Session | Type |
-|---|---|---|
-| 0:00 – 0:35 | **1. Arduino, UNO Q & App Lab** | Theory + Practical |
-| 0:35 – 1:05 | **2. Intro to AI** | Theory + Demo |
-| 1:05 – 1:20 | **3. Intro to Edge Impulse** | Theory |
-| 1:20 – 1:30 | Break | - |
-| 1:30 – 2:55 | **4. Train Your Own Model** | Practical |
-| 2:55 – 3:25 | **5. LED Alert** | Practical |
-| 3:25 – 3:45 | Wrap-up | Discussion |
+| Time | Session |
+|---|---|
+| 0:00 – 0:30 | **1. Meet the UNO Q** |
+| 0:30 – 1:00 | **2. Run an AI Model** |
+| 1:00 – 1:10 | Break |
+| 1:10 – 2:40 | **3. Train Your Own Model** |
+| 2:40 – 3:10 | **4. Make It Act** |
+| 3:10 – 3:25 | Wrap-up |
 
 ---
 
@@ -57,18 +55,26 @@ After the workshop: the [Take-Home Project](/take-home) adds a person detector t
 | Arduino UNO Q | [Arduino App Lab](https://docs.arduino.cc/software/app-lab/) (desktop app) |
 | USB-C cable that supports **data** | Free **Arduino** account |
 | USB camera | Free **[Edge Impulse](https://studio.edgeimpulse.com)** account |
-| USB-C hub with a power (PD) input | Wi-Fi network for the laptop and the UNO Q |
-| USB-C power adapter for the hub | |
+| USB-C hub with a power (PD) input + its power adapter | A Wi-Fi network: your **phone hotspot**, or the workshop network `UNOQ` |
 | Laptop | |
 
 ---
 
-## Workshop Files
+## Wi-Fi
 
-Download these when the session asks for them. Leave them zipped: App Lab imports the `.zip` as-is. Safari unzips downloads by default: see [Before You Arrive](/before-you-arrive#4-downloads-keep-them-zipped).
+The UNO Q and your laptop must be on the **same Wi-Fi network**. Use either:
 
-| Session | App |
-|---|---|
-| 4 | [`edge-ai-classifier.zip`](pathname:///apps/edge-ai-classifier.zip) |
-| 5 | [`edge-ai-led-alert.zip`](pathname:///apps/edge-ai-led-alert.zip) |
-| Take-home | [`intruder-alert-via-telegram.zip`](pathname:///apps/intruder-alert-via-telegram.zip) |
+| Option | Network | Password |
+|---|---|---|
+| **Recommended**: your phone's hotspot | Your hotspot's name | Your hotspot's password |
+| The workshop network | `UNOQ` | `arduinounoq` |
+
+You connect the board in [Session 1](/arduino-uno-q#step-2-connect-to-wi-fi).
+
+---
+
+## Workshop File
+
+Download it in Session 3. Leave it zipped: App Lab imports the `.zip` as-is. Safari unzips downloads by default: see [Before You Arrive](/before-you-arrive#5-downloads-keep-them-zipped).
+
+[`edge-ai-led-alert.zip`](pathname:///apps/edge-ai-led-alert.zip)

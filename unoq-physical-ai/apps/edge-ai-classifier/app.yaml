@@ -1,8 +1,0 @@
-name: Edge AI Classifier
-description: Run your Edge Impulse image classification model on the USB camera and see the results in the browser
-ports: []
-bricks:
-- arduino:video_image_classification:
-    model: person-classification
-- arduino:web_ui: {}
-icon: 🧠

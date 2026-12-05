@@ -1,0 +1,126 @@
+---
+title: 4. Make It Act
+---
+
+# Session 4: Make It Act (30 min)
+
+**Goal:** understand how the App turns a prediction into the LED switching, then change the code.
+
+You already ran **Edge AI LED Alert** with your model in Session 3. Now open it up.
+
+```
+  Camera  →  Your model (Python)  →  "cup"?  →  Bridge  →  sketch  →  💡 LED on
+```
+
+---
+
+## How the Model Runs on the UNO Q
+
+| Step | Where | What happens |
+|---|---|---|
+| 1. Download | Edge Impulse → UNO Q | App Lab fetches your trained model and stores it on the board. |
+| 2. Every frame | **Linux side** | The **Video Image Classification** Brick grabs a camera frame, shrinks it to 96 × 96, and runs your model. |
+| 3. Result | Linux side | The model gives a confidence for each label, for example `{"cup": 0.94}`. |
+| 4. Decide | `python/main.py` | Your Python decides what to do. |
+| 5. Act | **Microcontroller** | The sketch switches the LED. |
+
+The microcontroller never runs the model: it only acts on the result.
+
+---
+
+## The Code
+
+### `python/main.py` (simplified)
+
+```python
+# Runs the model chosen in the Brick. Ignore results below 50% confidence.
+detection_stream = VideoImageClassification(confidence=0.5, debounce_sec=0.5)
+
+# Classes that mean "nothing to see". Everything else turns the LED on.
+BACKGROUND_LABELS = {"background", "non person"}
+
+def on_results(classifications: dict):          # e.g. {"cup": 0.94}
+    found = [label for label in classifications if label.lower() not in BACKGROUND_LABELS]
+    set_led(len(found) > 0)
+
+def set_led(on: bool):
+    Bridge.call("control_led", 1 if on else 0)   # call the sketch over the Bridge
+
+detection_stream.on_detect_all(on_results)       # run on_results for every prediction
+```
+
+### `sketch/sketch.ino`
+
+```cpp
+#include <Arduino_RouterBridge.h>
+
+void control_led(int state) {
+  digitalWrite(LED_BUILTIN, state == 1 ? LOW : HIGH);   // LOW = on
+}
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+  Bridge.begin();
+  Bridge.provide_safe("control_led", control_led);
+}
+
+void loop() {}
+```
+
+This is the full Edge AI loop: **sense → infer → decide → act**, all on the board.
+
+---
+
+## Challenge 1: Only alert when the model is sure
+
+In `main.py`, change the `found` line in `on_results` so the LED waits for 80% confidence:
+
+```python
+found = [label for label, conf in classifications.items()
+         if label.lower() not in BACKGROUND_LABELS and conf >= 0.8]
+```
+
+Click **Run**. Move your object far away: does the LED stay off now?
+
+## Challenge 2: Blink instead of a steady light
+
+The model doesn't change: only the microcontroller's reaction does. In `sketch.ino`, replace `control_led` and `loop`:
+
+```cpp
+bool alert = false;
+
+void control_led(int state) {
+  alert = (state == 1);
+}
+
+void loop() {
+  if (alert) {
+    digitalWrite(LED_BUILTIN, LOW);    // on
+    delay(150);
+    digitalWrite(LED_BUILTIN, HIGH);   // off
+    delay(150);
+  } else {
+    digitalWrite(LED_BUILTIN, HIGH);   // off
+  }
+}
+```
+
+More challenges are on the [Take-Home](/take-home#more-challenges) page.
+
+---
+
+## ✅ Check
+
+- [ ] You can point to where the model runs, where Python decides, and where the LED is switched.
+- [ ] One challenge works on your board.
+
+---
+
+## What You Built Today
+
+1. Blinked the UNO Q's LED and controlled it from a web page.
+2. Connected a camera and ran a ready-made AI example on the board.
+3. **Trained your own model** in Edge Impulse with transfer learning, and ran it on the UNO Q.
+4. Turned a prediction into an **action**, and changed the code that decides it.
+
+Want to go further? Try the **[Take-Home Project](/take-home)** and the [Edge AI Camp docs](https://docs.edgeaicamp.in).
