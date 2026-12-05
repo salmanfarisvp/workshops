@@ -4,6 +4,7 @@
 const sidebars = {
   workshopSidebar: [
     {type: 'doc', id: 'intro', label: '⚡ Overview'},
+    {type: 'doc', id: 'before-you-arrive', label: '🎒 Before You Arrive'},
     {
       type: 'category',
       label: '🧭 Sessions',
@@ -14,9 +15,10 @@ const sidebars = {
         'edge-impulse',
         'train-your-model',
         'led-alert',
-        'final-project',
       ],
     },
+    {type: 'doc', id: 'take-home', label: '🏠 Take-Home Project'},
+    {type: 'doc', id: 'troubleshooting', label: '🛠️ Troubleshooting'},
   ],
 };
 

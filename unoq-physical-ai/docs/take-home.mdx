@@ -1,8 +1,12 @@
 ---
-title: 6. Final Project
+title: "Take-Home: Intruder Alert"
 ---
 
-# Session 6: Final Project: Smart Camera Intruder Alert (35 min)
+# Take-Home Project: Smart Camera Intruder Alert
+
+:::info[Not part of the workshop day]
+This is an extra project to try at home or after the workshop, at your own pace (about 45 min). It builds on everything from Sessions 1–5.
+:::
 
 Put everything together: the camera spots a **person**, the board sounds a local alert, and you get a **photo on Telegram**.
 
@@ -36,8 +40,9 @@ The App uses a ready-made **person classification** model, so you don't need to 
 
 ---
 
-## Hardware
+## What You Need
 
+- A free **Telegram** account on your phone. Sign-up uses an SMS code.
 - Arduino UNO Q in **Setup B**: camera on the hub, board on **Wi-Fi** (Telegram needs internet)
 - USB camera
 - Optional: a buzzer, **+** to pin **D10** and **−** to **GND**. Without it, the built-in LED is your alert.
@@ -154,13 +159,13 @@ void setup() {
 void loop() {}   // nothing here: the sketch only reacts when Python calls it
 ```
 
-It is the Session 5 pattern (model → Python → Bridge → sketch) with one more action: a Telegram photo.
+It is the [Session 5](/led-alert) pattern (model → Python → Bridge → sketch) with one more action: a Telegram photo.
 
 ---
 
 ## Use Your Own Model (Optional)
 
-Want the alert to fire on something else, like your object from Session 4?
+Want the alert to fire on something else, like your object from [Session 4](/train-your-model)?
 
 1. Click the **Video Image Classification** Brick → **AI Models** → **Download** your model.
 2. Open **Brick Configuration**, select your model, and click **Save**.
@@ -201,14 +206,3 @@ Want the alert to fire on something else, like your object from Session 4?
 - [ ] You get a Telegram photo when you step in front of the camera.
 - [ ] The LED (and buzzer) turns on with the alert and off when you leave.
 - [ ] `/stop` stops the alerts and `/start` brings them back.
-
----
-
-## What You Built Today
-
-1. Ran **Blink** and **Blink LED with UI** on the Arduino UNO Q.
-2. Ran a ready-made **object detection** model on the board.
-3. **Trained your own model** in Edge Impulse and deployed it from an App Lab Brick.
-4. Turned a prediction into an **action**: an LED and a Telegram photo.
-
-Want to go further? See the full [Smart Camera Intruder Alert project](https://docs.edgeaicamp.in/docs/projects/smart-camera-intruder-alert) and the [Edge AI Camp bootcamp docs](https://docs.edgeaicamp.in).

@@ -1,0 +1,43 @@
+---
+title: Troubleshooting
+---
+
+# Troubleshooting
+
+Check here first, then raise your hand. The **Console** at the bottom of App Lab shows what the App is doing: read it whenever something doesn't work.
+
+---
+
+## Board and connection
+
+| Problem | Fix |
+|---|---|
+| Board not detected over USB | Try a different USB-C cable (many are charge-only), then a different USB port, then restart App Lab. |
+| App Lab asks to update the board | Your board was updated before the workshop. Ask a helper before you update: an update takes several minutes. |
+| Board not on the network list (Setup B) | Check the laptop is on the **workshop Wi-Fi**, the same network as the board. Wait a full minute after powering the hub. Still missing? Connect over USB again and check the board's Wi-Fi settings. |
+| Many boards on the list | Pick the one whose name matches the **label on your board**. |
+| Board restarts when you plug in the camera | The hub isn't getting enough power. Check the adapter is in the hub's **PD / power** port, not a data port. |
+| Asked for a password | Use the board password from Session 1 (or from the label on your board). |
+
+## Running an App
+
+| Problem | Fix |
+|---|---|
+| App stays on "starting" for a long time | The first run of a Brick can download what it needs. Wait, and watch the Console. If nothing changes for 3 minutes, click **Stop**, then **Run** again. |
+| The web page link doesn't open | The App hasn't finished starting. Wait for the Console to show it is running, then click the link again. |
+| No camera image | Check the camera is in a USB-A port on the **hub**. Unplug and replug it, then **Run** again. |
+| The `.zip` won't import | The file was unzipped by your browser. See [Before You Arrive](/before-you-arrive#4-downloads-keep-them-zipped) and download it again. |
+
+## Your model
+
+| Problem | Fix |
+|---|---|
+| The web page shows `person` / `non person`, not your labels | The App is still using the default model. Open the **Video Image Classification** Brick → **Brick Configuration**, select **your** model and click **Save**. |
+| Your model isn't in the **AI Models** tab | Check you are signed in to Edge Impulse in the Brick, and that your project has finished training. |
+| Great in Edge Impulse, poor on the board | The photos don't look like the board's camera view. Add photos taken with the **USB camera**, from where it will stand, and train again. |
+| The result flickers between labels | Add more photos of the hard cases, or raise the confidence threshold on the web page. |
+| The LED is always on | The empty class isn't named `background`. Rename the label in Edge Impulse and train again, or add your name to `BACKGROUND_LABELS` in `main.py`. |
+
+## Still stuck?
+
+You can continue with the default **person-classification** model: skip the model selection step, and step in front of the camera instead of showing your object. Session 5 works with it.

@@ -27,7 +27,7 @@ This App is ready to go. You import it, select your model, and run it.
 
 ## Step 2: Select your model
 
-1. Click the **Video Image Classification** Brick → **AI models**.
+1. Click the **Video Image Classification** Brick → **AI Models**.
 2. Your model is already downloaded from Session 4.
 3. Open **Brick Configuration**, select your model, and click **Save**.
 
@@ -45,6 +45,8 @@ This App is ready to go. You import it, select your model, and run it.
 The only difference from the Session 4 App is a few lines in Python and a small sketch.
 
 ### `python/main.py`: the alert
+
+Simplified: the real file also skips repeated LED calls and sends the results to the web page.
 
 ```python
 # Classes that mean "nothing to see". Everything else turns the LED on.
@@ -95,4 +97,79 @@ This is the full Edge AI loop: **sense → infer → decide → act**, all on th
 - [ ] Open `main.py` and find the `Bridge.call` line.
 - [ ] Open `sketch.ino` and find `control_led`.
 
-Next: [Final Project](/final-project)
+---
+
+## Challenges: Change the Code
+
+Pick one or two, and try the rest at home. Each one is a small change: edit the file, click **Run**, and test with your object. Do them in any order.
+
+### 1. Only alert when the model is sure
+
+The LED turns on at 50% confidence. Make it wait for 80%. In `main.py`, change `on_results`:
+
+```python
+found = [label for label, conf in classifications.items()
+         if label.lower() not in BACKGROUND_LABELS and conf >= 0.8]
+```
+
+Move your object far away. Does the LED stay off now where it turned on before?
+
+### 2. Measure how fast the model runs
+
+How many results per second does the UNO Q give you? Add this to `main.py`:
+
+```python
+import time
+last_time = time.monotonic()
+
+def on_results(classifications: dict):
+    global last_time
+    now = time.monotonic()
+    print(f"{(now - last_time) * 1000:.0f} ms since the last result")
+    last_time = now
+    ...  # the rest of the function as before
+```
+
+Watch the **Python** tab in the Console. Then change `debounce_sec=0.5` to `0.1` at the top of the file and run again. What changes? Compare with the **on-device performance** estimate from Edge Impulse.
+
+### 3. Blink instead of a steady light
+
+Make the sketch blink the LED while your object is in view. The model doesn't change at all: only the microcontroller's reaction does. In `sketch.ino`:
+
+```cpp
+bool alert = false;
+
+void control_led(int state) {
+  alert = (state == 1);
+}
+
+void loop() {
+  if (alert) {
+    digitalWrite(LED_BUILTIN, LOW);    // on
+    delay(150);
+    digitalWrite(LED_BUILTIN, HIGH);   // off
+    delay(150);
+  } else {
+    digitalWrite(LED_BUILTIN, HIGH);   // off
+  }
+}
+```
+
+### 4. React to one class only
+
+Add a third class in Edge Impulse (for example `pen`), train again, and download the new model. Then change `main.py` so the LED turns on **only** for `cup`:
+
+```python
+set_led("cup" in classifications)
+```
+
+## What You Built Today
+
+1. Ran **Blink** and **Blink LED with UI** on the Arduino UNO Q.
+2. Ran a ready-made **object detection** model on the board.
+3. **Trained your own model** in Edge Impulse and deployed it from an App Lab Brick.
+4. Turned a prediction into an **action**: your model switches an LED.
+5. Changed the code that decides what the board does with each prediction.
+
+Want to go further? Try the **[Take-Home Project: Smart Camera Intruder Alert](/take-home)**, which adds a Telegram photo alert. See also the full [Smart Camera Intruder Alert project](https://docs.edgeaicamp.in/docs/projects/smart-camera-intruder-alert) and the [Edge AI Camp bootcamp docs](https://docs.edgeaicamp.in).
+

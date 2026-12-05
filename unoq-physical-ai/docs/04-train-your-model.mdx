@@ -2,7 +2,7 @@
 title: 4. Train Your Own Model
 ---
 
-# Session 4: Train Your Own Model (70 min)
+# Session 4: Train Your Own Model (85 min)
 
 Build an **image classifier** that recognises one object of your choice, then run it on the UNO Q.
 
@@ -27,6 +27,10 @@ You will create **two classes**:
 The Session 5 App turns the LED on for any class **except** `background`. If you use another name, the LED stays on all the time.
 :::
 
+:::tip[Plan the scene first]
+Decide now **where the USB camera will stand** and **what it will see** in Session 5. Your `background` photos should show that exact view, empty.
+:::
+
 ---
 
 ## Step 1: Create a project
@@ -40,24 +44,41 @@ The Session 5 App turns the LED on for any class **except** `background`. If you
 
 ## Step 2: Collect data
 
+A model works best on photos that look like what it will see later. Your model will run on the **USB camera**, so collect your photos with the **USB camera** too.
+
+You don't need the UNO Q for this step. Unplug the USB camera from the hub and plug it into your **laptop**.
+
 1. Open **Data acquisition**.
-2. Click **Connect a device** (or the phone icon). A QR code appears.
-
-   ![Connect a device: scan this QR code with your phone](/img/edge-impulse/phone-qr.png)
-
-3. Scan the QR code with your phone camera and open the link. The phone shows **Connected**.
-
-   <img src={require('@site/static/img/edge-impulse/phone-connected.png').default} alt="Phone connected to Edge Impulse" style={{maxWidth: '260px'}} />
-
-4. On your phone, set the label to your object (for example `cup`) and take **about 40 photos**: different angles, distances and backgrounds.
-5. Change the label to `background` and take **about 40 photos** of the same places without the object.
+2. Click **Connect a device** and choose **Connect to your computer**. A new tab opens and asks to use a camera: allow it.
+3. Check the picture comes from the **USB camera**, not your laptop's own camera. If not, pick the USB camera in the browser's camera permission for the page (the camera icon in the address bar) and reload.
+4. Set the label to your object (for example `cup`) and take **about 40 photos**: different angles, distances and positions.
+5. Change the label to `background` and take **about 40 photos** of the same scene without the object.
 6. Back in Studio, check both labels appear in the list.
 
    ![Data acquisition: collected images with their labels](/img/edge-impulse/data-acquisition.png)
 
+7. Edge Impulse puts about **1 in 5** photos aside as **Test** data automatically. Click the **Test** tab above the list and check it has photos of both labels: you need them in Step 5.
+
 :::tip
-Variety beats quantity. Move the object around, change the lighting, and include some photos from the USB camera's height.
+Variety beats quantity. Move the object around, turn it, and change the lighting. Hold the camera where it will stand in Session 5.
 :::
+
+<details>
+<summary>Backup: collect with your phone</summary>
+
+Use this if the USB camera doesn't work on your laptop. Your model may be less accurate on the board, because the phone camera sees colours and sharpness differently.
+
+1. In **Data acquisition**, click **Connect a device** (or the phone icon). A QR code appears.
+
+   ![Connect a device: scan this QR code with your phone](/img/edge-impulse/phone-qr.png)
+
+2. Scan the QR code with your phone camera and open the link. The phone shows **Connected**.
+
+   <img src={require('@site/static/img/edge-impulse/phone-connected.png').default} alt="Phone connected to Edge Impulse" style={{maxWidth: '260px'}} />
+
+3. Take the photos as above. Hold the phone low, at the height of the USB camera.
+
+</details>
 
 ---
 
@@ -91,16 +112,27 @@ Variety beats quantity. Move the object around, change the lighting, and include
 
 Aim for **85% or more**. If it's lower, add more varied photos and train again.
 
+### Read your results (2 min)
+
+- **Confusion matrix**: each row is the real label, each column is what the model said. The numbers off the diagonal are mistakes. Which way does your model get it wrong: does it miss the object, or see it when it isn't there?
+- **On-device performance**: Edge Impulse estimates how long one prediction takes and how much memory the model needs on a small device. Remember the time: this is what "made for devices" means.
+- In **Data acquisition**, open a few photos the model got wrong. What do they have in common?
+
 ---
 
 ## Step 5: Test
 
-1. Open **Model testing** and click **Classify all**. Edge Impulse checks the model on photos it has never seen.
+1. Open **Model testing** and click **Classify all**. Edge Impulse checks the model on the Test photos it has never seen. (Nothing to classify? Your Test set is empty: go to **Dashboard** → **Perform train / test split**, then train again.)
 
    ![Model testing: results for each test photo and the overall accuracy](/img/edge-impulse/model-testing.png)
 
-2. Open **Live classification** and point your phone at the object, then at the empty scene.
-3. Watch the result switch between your object and `background`.
+2. Optional: open **Live classification**, take a new photo of the object, then of the empty scene, and watch the result.
+
+Plug the USB camera back into the **hub** before the next step.
+
+:::note[How the model gets to a device]
+Open **Deployment** in Edge Impulse to see every way you can export your model: as a library for an Arduino or C++ program, for Linux boards, and more. Today App Lab does this for you in the next step, but this page is how you would use your model anywhere else.
+:::
 
 ---
 
@@ -135,12 +167,66 @@ Aim for **85% or more**. If it's lower, add more varied photos and train again.
 
 The **Recent detections** list shows your labels with their confidence, computed on the UNO Q.
 
+:::warning[Check the labels]
+You should see **your** labels, for example `cup` and `background`. If you see `person` or `non person`, the App is still using its default model: go back to **6b**, select your model in **Brick Configuration**, and click **Save**.
+:::
+
+---
+
+## Under the Hood: How the Model Runs on the UNO Q
+
+You clicked Download and Run. Here is what happened.
+
+```
+  USB camera  →  Video Image Classification Brick  →  your model  →  on_detect_all(...)  →  your Python
+                 (Linux side of the UNO Q)                           {"cup": 0.94}
+```
+
+| Step | Where | What happens |
+|---|---|---|
+| 1. Download | Edge Impulse → UNO Q | App Lab fetches your trained model, built for the UNO Q, and stores it on the board. |
+| 2. Every frame | **Linux side (MPU)** | The Brick grabs a camera frame, shrinks it to **96 × 96** (the size you chose in Step 3), and runs your model on it. |
+| 3. Result | Linux side | The model returns a confidence for each label. The Brick keeps the ones above the threshold. |
+| 4. Your code | `python/main.py` | Your function gets the results and decides what to do. |
+
+The microcontroller never runs the model: it is too small. It only acts on the result (Session 5).
+
+Open `python/main.py` in this App. This is all the code that touches the model:
+
+```python
+# Load the model chosen in the Brick, and set two knobs:
+detection_stream = VideoImageClassification(confidence=0.5, debounce_sec=0.5)
+
+def send_detections_to_ui(classifications: dict):
+    # classifications looks like {"cup": 0.94}
+    for label, confidence in classifications.items():
+        print(f"{label}: {confidence:.2f}")
+    ...
+
+# Call this function with the results of every prediction
+detection_stream.on_detect_all(send_detections_to_ui)
+```
+
+| Setting | What it does | Try |
+|---|---|---|
+| `confidence=0.5` | Ignore results the model is less than 50% sure about | Raise it to cut false alarms |
+| `debounce_sec=0.5` | Wait this long before reporting the same result again | Lower it for faster updates |
+| `on_detect_all(fn)` | Call `fn` with every label above the threshold | |
+| `on_detect("cup", fn)` | Call `fn` only when `cup` is seen (used in the [Take-Home Project](/take-home)) | |
+
+You use these in Session 5.
+
 ---
 
 ## Your Turn
 
 - [ ] Your model has two classes: your object and `background`.
 - [ ] Accuracy is 85% or more.
-- [ ] The Edge AI Classifier App runs **your** model on the UNO Q.
+- [ ] The Edge AI Classifier App runs **your** model on the UNO Q, and the web page shows **your** labels.
+- [ ] You can explain where the model runs: Edge Impulse, the Linux side or the microcontroller?
+
+:::tip[Model not working?]
+Don't get stuck: keep going with the default **person-classification** model. Skip **6b**, run the App, and step in front of the camera. Session 5 works with it. See [Troubleshooting](/troubleshooting#your-model).
+:::
 
 Next: [LED Alert](/led-alert)
