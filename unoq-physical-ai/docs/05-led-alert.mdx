@@ -2,7 +2,7 @@
 title: 5. LED Alert
 ---
 
-# Session 5: LED Alert (15 min + challenges)
+# Session 5: LED Alert (30 min)
 
 Make your model **do something** in the real world: when it sees your object, the LED on the board turns on.
 
@@ -101,7 +101,7 @@ This is the full Edge AI loop: **sense → infer → decide → act**, all on th
 
 ## Challenges: Change the Code
 
-Try these if you finish early, or at home. Each one is a small change: edit the file, click **Run**, and test with your object. Do them in any order.
+Pick one or two, and try the rest at home. Each one is a small change: edit the file, click **Run**, and test with your object. Do them in any order.
 
 ### 1. Only alert when the model is sure
 
@@ -163,4 +163,13 @@ Add a third class in Edge Impulse (for example `pen`), train again, and download
 set_led("cup" in classifications)
 ```
 
-Next: [Final Project](/final-project)
+## What You Built Today
+
+1. Ran **Blink** and **Blink LED with UI** on the Arduino UNO Q.
+2. Ran a ready-made **object detection** model on the board.
+3. **Trained your own model** in Edge Impulse and deployed it from an App Lab Brick.
+4. Turned a prediction into an **action**: your model switches an LED.
+5. Changed the code that decides what the board does with each prediction.
+
+Want to go further? Try the **[Take-Home Project: Smart Camera Intruder Alert](/take-home)**, which adds a Telegram photo alert. See also the full [Smart Camera Intruder Alert project](https://docs.edgeaicamp.in/docs/projects/smart-camera-intruder-alert) and the [Edge AI Camp bootcamp docs](https://docs.edgeaicamp.in).
+

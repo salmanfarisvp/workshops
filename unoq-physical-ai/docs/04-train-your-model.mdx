@@ -212,7 +212,7 @@ detection_stream.on_detect_all(send_detections_to_ui)
 | `confidence=0.5` | Ignore results the model is less than 50% sure about | Raise it to cut false alarms |
 | `debounce_sec=0.5` | Wait this long before reporting the same result again | Lower it for faster updates |
 | `on_detect_all(fn)` | Call `fn` with every label above the threshold | |
-| `on_detect("cup", fn)` | Call `fn` only when `cup` is seen (used in Session 6) | |
+| `on_detect("cup", fn)` | Call `fn` only when `cup` is seen (used in the [Take-Home Project](/take-home)) | |
 
 You use these in Session 5.
 
@@ -226,7 +226,7 @@ You use these in Session 5.
 - [ ] You can explain where the model runs: Edge Impulse, the Linux side or the microcontroller?
 
 :::tip[Model not working?]
-Don't get stuck: keep going with the default **person-classification** model. Skip **6b**, run the App, and step in front of the camera. Sessions 5 and 6 work with it. See [Troubleshooting](/troubleshooting#your-model).
+Don't get stuck: keep going with the default **person-classification** model. Skip **6b**, run the App, and step in front of the camera. Session 5 works with it. See [Troubleshooting](/troubleshooting#your-model).
 :::
 
 Next: [LED Alert](/led-alert)

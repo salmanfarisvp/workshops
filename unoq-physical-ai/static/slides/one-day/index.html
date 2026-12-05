@@ -262,7 +262,7 @@ a.dl:hover{background:var(--teal-d)}
       <li>Set up the <b>Arduino UNO Q</b> in App Lab</li>
       <li>Run a ready-made <b>AI model</b> on the camera</li>
       <li><b>Train your own model</b> in Edge Impulse</li>
-      <li>Make it <b>act</b>: an LED and a Telegram photo</li>
+      <li>Make it <b>act</b>: your model switches an LED</li>
     </ul>
   </div>
 </section>
@@ -275,8 +275,7 @@ a.dl:hover{background:var(--teal-d)}
     <li><div><b>Intro to AI</b><small>object detection on the camera</small></div></li>
     <li><div><b>Intro to Edge Impulse</b><small>how a model is made</small></div></li>
     <li><div><b>Train your own model</b><small>collect · train · deploy</small></div></li>
-    <li><div><b>LED alert</b><small>your model turns on an LED</small></div></li>
-    <li><div><b>Final project</b><small>intruder alert on Telegram</small></div></li>
+    <li><div><b>LED alert</b><small>your model turns on an LED · change the code</small></div></li>
   </ol>
 </section>
 
@@ -290,12 +289,11 @@ a.dl:hover{background:var(--teal-d)}
         <li><b>Arduino App Lab</b><span>desktop app · docs.arduino.cc/software/app-lab</span></li>
         <li><b>Arduino account</b><span>free · sign in inside App Lab</span></li>
         <li><b>Edge Impulse account</b><span>free · studio.edgeimpulse.com</span></li>
-        <li><b>Telegram app</b><span>on your phone · for the final project</span></li>
       </ol>
     </div>
     <div>
       <p class="label">Workshop Apps · click to download</p>
-      <div class="dls"><a class="dl" href="../../apps/edge-ai-classifier.zip" download>⬇ edge-ai-classifier.zip</a><a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a><a class="dl" href="../../apps/intruder-alert-via-telegram.zip" download>⬇ intruder-alert-via-telegram.zip</a></div>
+      <div class="dls"><a class="dl" href="../../apps/edge-ai-classifier.zip" download>⬇ edge-ai-classifier.zip</a><a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a></div>
       <p class="label" style="margin-top:30px">On your table</p>
       <ul class="kit">
         <li>🟦 Arduino UNO Q</li>
@@ -662,7 +660,7 @@ a.dl:hover{background:var(--teal-d)}
 
 <!-- ================= SESSION 5 ================= -->
 <section class="dark divider nobar">
-  <p class="num">Session 5 · 15 min</p>
+  <p class="num">Session 5 · 30 min</p>
   <h1>LED alert</h1>
   <p>Your model sees the object → the LED turns on.</p>
 </section>
@@ -686,39 +684,18 @@ Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
   <p class="note">Import <a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a> → select your model in the Brick → Run</p>
 </section>
 
-<!-- ================= SESSION 6 ================= -->
-<section class="dark divider nobar">
-  <p class="num">Session 6 · 35 min</p>
-  <h1>Final project</h1>
-  <p>Smart Camera Intruder Alert: LED + a Telegram photo.</p>
-</section>
-
+<!-- ================= TAKE HOME ================= -->
 <section>
-  <span class="chip">Session 6</span>
-  <h2>Intruder alert via Telegram</h2>
-  <ol class="steps">
-    <li><b>Import <a class="dl" href="../../apps/intruder-alert-via-telegram.zip" download>⬇ intruder-alert-via-telegram.zip</a></b><span>uses a ready-made person model</span></li>
-    <li><b>@BotFather → /newbot</b><span>copy the bot token</span></li>
-    <li><b>Telegram Bot Brick → Brick Configuration</b><span>paste the token</span></li>
-    <li><b>Run, send /start to your bot</b><span>step into frame: 🚨 photo arrives</span></li>
-  </ol>
-</section>
-
-<section>
-  <span class="chip">Session 6</span>
-  <h2>How the intruder alert works</h2>
+  <span class="chip">Take home</span>
+  <h2>Smart Camera Intruder Alert</h2>
   <div class="flow" style="margin-top:0">
-    <div class="b">📷 Camera<small>every frame</small></div><div class="ar">→</div>
-    <div class="b tl">Person model<small>person / non person</small></div><div class="ar">→</div>
-    <div class="b o">Python decides<small>person? → alert</small></div><div class="ar">→</div>
-    <div class="b t">💡 LED + buzzer<small>over the Bridge</small></div><div class="ar">+</div>
-    <div class="b k">📲 Telegram photo<small>max 1 per 30 s</small></div>
+    <div class="b">📷 Camera</div><div class="ar">→</div>
+    <div class="b tl">Person model</div><div class="ar">→</div>
+    <div class="b o">Python decides</div><div class="ar">→</div>
+    <div class="b t">💡 LED + buzzer</div><div class="ar">+</div>
+    <div class="b k">📲 Telegram photo</div>
   </div>
-  <div class="grid3" style="margin-top:60px">
-    <div class="card"><h3>🔒 Private</h3><p>The model runs on the UNO Q. Only the alert photo leaves the board.</p></div>
-    <div class="card"><h3>💬 /start · /stop</h3><p>Your chat registers itself. No chat ID in the code.</p></div>
-    <div class="card hl"><h3>🔁 Your model</h3><p>Swap in your Session 4 model and change two label names.</p></div>
-  </div>
+  <p class="note">Same pattern as Session 5, plus a photo on your phone. Step-by-step guide: <b>Take-Home Project</b> in the workshop docs.</p>
 </section>
 
 <!-- LOOP -->
@@ -728,7 +705,7 @@ Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
     <div><b>👁️ Sense</b>USB camera</div>
     <div><b>🧠 Infer</b>your Edge Impulse model, on the board</div>
     <div><b>🤔 Decide</b>Python</div>
-    <div><b>💡 Act</b>LED · Telegram photo</div>
+    <div><b>💡 Act</b>the LED, over the Bridge</div>
   </div>
 </section>
 

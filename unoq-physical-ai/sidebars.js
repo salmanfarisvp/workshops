@@ -15,9 +15,9 @@ const sidebars = {
         'edge-impulse',
         'train-your-model',
         'led-alert',
-        'final-project',
       ],
     },
+    {type: 'doc', id: 'take-home', label: '🏠 Take-Home Project'},
     {type: 'doc', id: 'troubleshooting', label: '🛠️ Troubleshooting'},
   ],
 };
