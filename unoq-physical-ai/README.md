@@ -1,6 +1,6 @@
 # UNO Q Physical AI Workshop
 
-Docs for the one-day (about 3½ hour) Edge AI workshop with the Arduino UNO Q and Edge Impulse. Built with Docusaurus, using the same theme as [docs.edgeaicamp.in](https://docs.edgeaicamp.in).
+Docs for the one-day (about 3½ hour) Edge AI workshop with the Arduino UNO Q and Edge Impulse. Built with Docusaurus.
 
 ## Run locally
 
