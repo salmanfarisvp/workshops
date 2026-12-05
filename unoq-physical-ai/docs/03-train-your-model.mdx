@@ -38,12 +38,15 @@ The starter project already has photos of rock, paper and scissors from many han
 
 ## Step 2: Add your photos
 
-The model runs on the **USB camera**, so take your photos with it. Unplug the camera from the hub and plug it into your **laptop** for this step.
+Edge Impulse can take photos straight from your laptop's camera, in the browser. Nothing to install.
 
 1. Open **Data acquisition**.
 2. Click **Connect a device** → **Connect to your computer**. Allow the camera when the browser asks.
-3. Check the picture comes from the **USB camera**, not the laptop's own camera. If not, pick it in the browser's camera setting for the page (camera icon in the address bar) and reload.
-4. Take **about 10 photos of each gesture**: ✊ rock, ✋ paper, ✌️ scissors. Move your hand around, closer and further, left and right.
+3. Take **about 10 photos of each gesture**: ✊ rock, ✋ paper, ✌️ scissors. Move your hand around, closer and further, left and right.
+
+:::tip[Laptop camera or USB camera?]
+Your **laptop's camera** is the easiest: it just works. For the best results on the board, you can plug the **USB camera** into the laptop instead, so the photos look like what the UNO Q will see. If the browser still uses the laptop camera, pick the USB camera in the browser's camera setting for the page (camera icon in the address bar) and reload. Plug it back into the hub afterwards.
+:::
 
 :::tip
 Variety beats quantity. Use both hands, change the angle, and include your own table in the background.
@@ -69,7 +72,7 @@ If Edge Impulse suggests a box (for example by tracking it from the last photo),
 
 1. Open **Impulse design** → **Create impulse**. The clone already has it set up: **Image data**, an **Image** block, and an **Object detection** block. Nothing to change.
 2. Open **Image** and click **Generate features**, so your new photos are included.
-3. Open **Object detection**. Check the model is **YOLO-Pro**, size **nano**.
+3. Open **Object detection**. Check the model is **YOLO-Pro**, size **medium**, as in the starter project.
 4. Click **Save & train** and wait a few minutes.
 
 :::info[Why Transfer Learning?]
@@ -90,7 +93,7 @@ YOLO-Pro starts from a model already trained on many thousands of images, so it 
 ## Step 5: Test
 
 1. Open **Model testing** and click **Classify all**. The model is checked on photos it has never seen.
-2. Plug the USB camera back into the **hub**.
+2. If you used the USB camera on your laptop, plug it back into the **hub**.
 
 ---
 

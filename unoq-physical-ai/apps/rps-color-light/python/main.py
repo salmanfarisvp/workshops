@@ -15,13 +15,13 @@ detection_stream = VideoObjectDetection(confidence=0.6, debounce_sec=0.0)
 COLORS = {"rock": 1, "paper": 2, "scissors": 3}   # 1 red, 2 green, 3 blue
 
 STABLE_FRAMES = 3       # same gesture this many times in a row before the colour changes
-OFF_AFTER_SEC = 1.0     # LED off when nothing is seen for this long
+OFF_AFTER_SEC = 1.0     # LED off when no hand is seen for this long
 
-lock = threading.Lock()  # the camera callback and the off-timer both change the LED
-current = None          # gesture the LED shows now
-candidate = None        # gesture we are counting
-count = 0
-last_seen = 0.0
+lock = threading.RLock()  # the camera callback and the off-timer share the state below
+current = None            # gesture the LED shows now (None = off)
+candidate = None          # gesture we are counting
+count = 0                 # how many times in a row we've seen it
+last_seen = 0.0           # when we last saw a gesture
 
 
 def set_color(gesture):
@@ -30,18 +30,27 @@ def set_color(gesture):
     with lock:
         if gesture == current:
             return
+        try:
+            Bridge.call("set_color", COLORS.get(gesture, 0))
+        except Exception as e:
+            # The sketch may still be starting: keep the old state and try again next frame.
+            print(f"Bridge call failed: {e}")
+            return
         current = gesture
         print(f"LED: {gesture or 'off'}")
-        Bridge.call("set_color", COLORS.get(gesture, 0))
+        ui.send_message("led", message=gesture or "off")
 
 
 def confidence_of(value):
     """The Brick may give a number, a dict, or a list of dicts per label."""
-    if isinstance(value, dict):
-        return value.get("confidence", 0.0)
-    if isinstance(value, list):
-        return max((d.get("confidence", 0.0) for d in value if isinstance(d, dict)), default=0.0)
-    return float(value)
+    try:
+        if isinstance(value, dict):
+            return float(value.get("confidence", 0.0))
+        if isinstance(value, list):
+            return max((float(d.get("confidence", 0.0)) for d in value if isinstance(d, dict)), default=0.0)
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def on_detections(detections: dict):
@@ -49,28 +58,10 @@ def on_detections(detections: dict):
     if not detections:
         return
 
-    # Keep only our three labels, with their best confidence
-    found = {}
-    for label, value in detections.items():
-        label = label.lower()
-        if label in COLORS:
-            found[label] = confidence_of(value)
-    if not found:
-        return
+    # Every label the model found, with its best confidence
+    found = {label.lower(): confidence_of(value) for label, value in detections.items()}
 
-    # Two gestures in view? Use the one the model is most sure about.
-    best = max(found, key=found.get)
-    last_seen = time.monotonic()
-
-    # Change colour only after the same gesture is seen a few times in a row
-    if best == candidate:
-        count += 1
-    else:
-        candidate, count = best, 1
-    if count >= STABLE_FRAMES:
-        set_color(best)
-
-    # Show the results on the web page
+    # Show all results on the web page (a wrong model shows up here as "person", "cup"…)
     entries = [{
         "content": label,
         "confidence": conf,
@@ -78,19 +69,41 @@ def on_detections(detections: dict):
     } for label, conf in found.items()]
     ui.send_message("classifications", message=json.dumps(entries))
 
+    # Keep only rock, paper and scissors
+    gestures = {label: conf for label, conf in found.items() if label in COLORS}
+    if not gestures:
+        return
+
+    # Two gestures in view? Use the one the model is most sure about.
+    best = max(gestures, key=gestures.get)
+
+    with lock:
+        last_seen = time.monotonic()
+        # Change colour only after the same gesture is seen a few times in a row
+        if best == candidate:
+            count += 1
+        else:
+            candidate, count = best, 1
+        if count >= STABLE_FRAMES:
+            set_color(best)
+
 
 def turn_off_when_empty():
-    """The Brick only reports when it sees something, so check for silence here."""
+    """The Brick only reports when it sees something, so watch for silence here."""
     global candidate, count
     while True:
-        if current and time.monotonic() - last_seen > OFF_AFTER_SEC:
-            candidate, count = None, 0
-            set_color(None)
+        with lock:
+            if time.monotonic() - last_seen > OFF_AFTER_SEC:
+                candidate, count = None, 0
+                set_color(None)
         time.sleep(0.2)
 
 
 def on_override_threshold(sid, threshold):
-    detection_stream.override_threshold(threshold)
+    try:
+        detection_stream.override_threshold(threshold)
+    except Exception as e:
+        print(f"Could not change the confidence threshold: {e}")
 
 
 ui.on_message("override_th", on_override_threshold)

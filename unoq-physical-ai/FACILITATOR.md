@@ -25,7 +25,7 @@ The one rule: each participant's **UNO Q and laptop are on the same network**.
 ## Fallbacks
 
 - [ ] The **public rock-paper-scissors project** (https://studio.edgeimpulse.com/public/903134/live) is still public and clones. Training it unchanged is the fallback for anyone stuck.
-- [ ] Clone it yourself and time a **YOLO-Pro nano** training run on a free account, with about 30 extra photos. If it's too slow with 30 people, lower the input size or the epochs in the public project.
+- [ ] Clone it yourself and time a **YOLO-Pro medium** training run on a free account, with about 30 extra photos. Medium trains slower than nano: if it's too slow with 30 people, switch the docs to nano or lower the epochs.
 - [ ] Have **FOMO** as a backup learning block, tested once: it trains from the same boxes.
 - [ ] Spare data cables, cameras and a spare prepared board.
 

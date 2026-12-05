@@ -8,6 +8,13 @@ const feedbackContentElement = document.getElementById('feedback-content');
 const MAX_RECENT_SCANS = 5;
 let scans = [];
 
+// Same mapping as python/main.py and sketch/sketch.ino
+const GESTURES = {
+  rock: { emoji: '✊', color: '#e53935', name: 'Red' },
+  paper: { emoji: '✋', color: '#43a047', name: 'Green' },
+  scissors: { emoji: '✌️', color: '#1e88e5', name: 'Blue' },
+};
+
 const ui = new WebUI();
 ui.on_connect(onUIConnected);
 ui.on_disconnect(onUIDisconnected);
@@ -15,6 +22,8 @@ ui.on_message('classifications', async message => {
   printClassifications(message);
   renderClasses();
 });
+// Python sends the LED's colour whenever it changes: "rock", "paper", "scissors" or "off"
+ui.on_message('led', message => updateFeedback(message));
 
 // Start the application
 initializeConfidenceSlider();
@@ -62,15 +71,6 @@ function onUIDisconnected() {
   }
 }
 
-// Same mapping as python/main.py and sketch/sketch.ino
-const GESTURES = {
-  rock: { emoji: '✊', color: '#e53935', name: 'Red' },
-  paper: { emoji: '✋', color: '#43a047', name: 'Green' },
-  scissors: { emoji: '✌️', color: '#1e88e5', name: 'Blue' },
-};
-let currentGesture = null;
-let lastSeen = 0;
-
 function updateFeedback(gesture) {
   const g = GESTURES[gesture];
   if (g) {
@@ -92,31 +92,7 @@ function printClassifications(newDetection) {
   if (scans.length > MAX_RECENT_SCANS) {
     scans.pop();
   }
-  try {
-    const detections = JSON.parse(newDetection);
-    const best = detections
-      .filter(d => d.content && GESTURES[d.content.toLowerCase()])
-      .sort((a, b) => b.confidence - a.confidence)[0];
-    if (best) {
-      lastSeen = Date.now();
-      const gesture = best.content.toLowerCase();
-      if (gesture !== currentGesture) {
-        currentGesture = gesture;
-        updateFeedback(gesture);
-      }
-    }
-  } catch {
-    // ignore malformed messages
-  }
 }
-
-// The board only sends results when it sees something: clear the colour after a pause
-setInterval(() => {
-  if (currentGesture && Date.now() - lastSeen > 1500) {
-    currentGesture = null;
-    updateFeedback(null);
-  }
-}, 500);
 
 function renderClasses() {
   // Clear the list
