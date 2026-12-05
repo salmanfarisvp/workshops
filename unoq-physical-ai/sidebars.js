@@ -16,7 +16,6 @@ const sidebars = {
         'led-alert',
       ],
     },
-    {type: 'doc', id: 'take-home', label: '🏠 Take-Home Project'},
     {type: 'doc', id: 'troubleshooting', label: '🛠️ Troubleshooting'},
   ],
 };

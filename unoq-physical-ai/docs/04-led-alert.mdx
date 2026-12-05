@@ -101,7 +101,44 @@ OFF_AFTER_SEC = 1.0     # try 3.0: the colour stays after you hide your hand
 
 Change one value, click **Run**, and compare. Which feels best?
 
-More challenges are on the [Take-Home](/take-home#more-challenges) page.
+## More Challenges (Optional)
+
+Two more changes to try in the same App, here or at home.
+
+### Measure how fast the model runs
+
+Add this to `main.py` and watch the **Python** tab in the Console:
+
+```python
+last_time = time.monotonic()
+
+def on_detections(detections: dict):
+    global candidate, count, last_seen, last_time
+    now = time.monotonic()
+    print(f"{(now - last_time) * 1000:.0f} ms since the last result")
+    last_time = now
+    ...  # the rest of the function as before
+```
+
+Compare with the **on-device performance** estimate in Edge Impulse. Then try a smaller model size in Edge Impulse (or a bigger one) and see how the time changes.
+
+### Play against the board
+
+Let the UNO Q pick a random move each time you show a new gesture. The LED shows who won: 🟢 you, 🔴 the board, 🔵 a draw. Add this to `main.py`:
+
+```python
+import random
+BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+
+def play(you):
+    board = random.choice(list(BEATS))
+    print(f"You: {you}  Board: {board}")
+    if you == board:
+        return 3                                # draw: blue
+    return 2 if BEATS[you] == board else 1      # you win: green, you lose: red
+```
+
+Then, in `set_color`, replace `COLORS.get(gesture, 0)` with `play(gesture) if gesture else 0`. For a full game with a score board, see [example-rock-paper-scissors-uno-q](https://github.com/edgeimpulse/example-rock-paper-scissors-uno-q).
 
 ---
 
@@ -119,4 +156,4 @@ More challenges are on the [Take-Home](/take-home#more-challenges) page.
 3. **Trained your own object detection model** in Edge Impulse with transfer learning, and ran it on the UNO Q.
 4. Turned each prediction into an **action**, a colour, and changed the code that decides it.
 
-Want to go further? Try the **[Take-Home Project](/take-home)** and the [Edge AI Camp docs](https://docs.edgeaicamp.in).
+Want to go further? See the [Edge AI Camp docs](https://docs.edgeaicamp.in) and the [Edge Impulse rock-paper-scissors game](https://github.com/edgeimpulse/example-rock-paper-scissors-uno-q) for the UNO Q.
