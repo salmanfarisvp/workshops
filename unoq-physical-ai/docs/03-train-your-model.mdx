@@ -4,112 +4,84 @@ title: 3. Train Your Own Model
 
 # Session 3: Train Your Own Model (90 min)
 
-**Goal:** build an image classifier for one object in **Edge Impulse**, then run it on the UNO Q.
+**Goal:** clone a rock-paper-scissors project in **Edge Impulse**, add your own photos, train an object detection model, and run it on the UNO Q.
 
 ---
 
 ## What is Edge Impulse?
 
-[Edge Impulse](https://studio.edgeimpulse.com) is a website where you build ML models for small devices, without writing ML code. App Lab can download your model from it straight to the UNO Q.
+[Edge Impulse](https://studio.edgeimpulse.com) is a website where you build ML models for small devices, without writing ML code. App Lab downloads your model from it straight to the UNO Q.
 
 ```
-  1. Collect  →  2. Create impulse  →  3. Train  →  4. Test  →  5. Run on the UNO Q
-  photos         image size +           the model     on new       from App Lab
-  + labels       learning block         learns        photos
+  1. Clone  →  2. Add photos  →  3. Draw boxes  →  4. Train  →  5. Test  →  6. Run on the UNO Q
 ```
 
----
+You train an **object detection** model, like the one in Session 2: it finds each hand and draws a box with a label.
 
-## Pick Your Object
-
-Choose **one** object on your table: a cup, a pen, your hand… You create **two classes**:
-
-| Class name | What the photos show |
-|---|---|
-| Your object, for example `cup` | The object in front of the camera |
-| `background` | The same scene with **nothing** in it |
-
-:::warning[Name the empty class exactly `background`]
-The App turns the LED on for any class **except** `background`. Another name keeps the LED on all the time.
-:::
-
-Decide now where the USB camera will stand. Your `background` photos should show that view, empty.
+| Label | Gesture | LED |
+|---|---|---|
+| `rock` | ✊ | 🔴 Red |
+| `paper` | ✋ | 🟢 Green |
+| `scissors` | ✌️ | 🔵 Blue |
 
 ---
 
-## Step 1: Create a project
+## Step 1: Clone the project
 
-1. Go to **[studio.edgeimpulse.com](https://studio.edgeimpulse.com)** and log in.
-2. Click **Create new project**, name it (for example `uno-q-cup`), and open it.
+The starter project already has photos of rock, paper and scissors from many hands, with boxes drawn. You add **your** hand and **your** table, so the model works for you.
 
-![Edge Impulse: Create new project](/img/edge-impulse/new-project.png)
+1. Log in to **[studio.edgeimpulse.com](https://studio.edgeimpulse.com)**.
+2. Open the **[Rock Paper Scissors public project](https://studio.edgeimpulse.com/public/903134/live)**.
+3. Click **Clone this project** and wait for your copy to open.
 
 ---
 
-## Step 2: Collect photos
+## Step 2: Add your photos
 
-Your model will run on the **USB camera**, so take your photos with it too. Unplug the camera from the hub and plug it into your **laptop** for this step.
+The model runs on the **USB camera**, so take your photos with it. Unplug the camera from the hub and plug it into your **laptop** for this step.
 
 1. Open **Data acquisition**.
 2. Click **Connect a device** → **Connect to your computer**. Allow the camera when the browser asks.
 3. Check the picture comes from the **USB camera**, not the laptop's own camera. If not, pick it in the browser's camera setting for the page (camera icon in the address bar) and reload.
-4. Set the label to your object (`cup`) and take **about 40 photos**: different angles, distances and positions.
-5. Change the label to `background` and take **about 40 photos** of the same scene, empty.
-6. Back in Studio, check both labels appear.
-
-   ![Data acquisition: collected images with their labels](/img/edge-impulse/data-acquisition.png)
+4. Take **about 10 photos of each gesture**: ✊ rock, ✋ paper, ✌️ scissors. Move your hand around, closer and further, left and right.
 
 :::tip
-Variety beats quantity: move the object, turn it, change the light.
+Variety beats quantity. Use both hands, change the angle, and include your own table in the background.
 :::
-
-<details>
-<summary>Optional: collect with your phone instead</summary>
-
-Use this if the USB camera doesn't work on your laptop. The model may be less accurate on the board, because a phone camera sees differently.
-
-1. In **Data acquisition**, click **Connect a device** (or the phone icon) and scan the QR code with your phone.
-
-   ![Connect a device: scan this QR code with your phone](/img/edge-impulse/phone-qr.png)
-
-2. Take the photos as above, holding the phone low like the USB camera.
-
-</details>
 
 ---
 
-## Step 3: Create the impulse
+## Step 3: Draw the boxes
 
-1. Open **Impulse design** → **Create impulse**.
-2. **Image data**: set the size to **96 × 96**.
-3. **Add a processing block** → **Image**.
-4. **Add a learning block** → **Transfer Learning (Images)**.
-5. Click **Save Impulse**.
+Object detection needs to know **where** the hand is, not just what it is.
 
-   ![Create impulse: Image data 96×96, Image processing block, Transfer Learning (Images) block](/img/edge-impulse/create-impulse.png)
+1. In **Data acquisition**, open the **Labeling queue**. Your new photos are waiting there.
+2. For each photo, **drag a box** tightly around the hand and type its label: `rock`, `paper` or `scissors`.
+3. Click **Save labels**. The next photo opens.
 
-6. Open **Image**, keep **Color depth: RGB**, click **Save parameters**, then **Generate features**.
-
-:::info[Why Transfer Learning?]
-It starts from a model already trained on millions of images, so it already knows edges, shapes and textures. You only teach it **your** object. That's why 40 photos and a few minutes of training are enough, instead of thousands of photos and hours.
+:::tip
+If Edge Impulse suggests a box (for example by tracking it from the last photo), check it, fix it if needed, and save. This makes labelling much faster.
 :::
 
 ---
 
 ## Step 4: Train
 
-1. Open **Transfer learning**, keep the defaults, and click **Save & train**.
-2. Wait 1–3 minutes, then look at the **accuracy**.
+1. Open **Impulse design** → **Create impulse**. The clone already has it set up: **Image data**, an **Image** block, and an **Object detection** block. Nothing to change.
+2. Open **Image** and click **Generate features**, so your new photos are included.
+3. Open **Object detection**. Check the model is **YOLO-Pro**, size **nano**.
+4. Click **Save & train** and wait a few minutes.
 
-   <img src={require('@site/static/img/edge-impulse/training-results.png').default} alt="Training results: accuracy, loss, confusion matrix and on-device performance" style={{maxWidth: '420px'}} />
-
-Aim for **85% or more**. Lower? Add more varied photos and train again.
+:::info[Why Transfer Learning?]
+YOLO-Pro starts from a model already trained on many thousands of images, so it already knows edges, shapes and hands. You only teach it **rock, paper and scissors**. That's why a few hundred photos and a few minutes of training are enough, instead of a huge dataset and hours.
+:::
 
 <details>
 <summary>Optional: read your results</summary>
 
-- **Confusion matrix**: rows are the real labels, columns what the model said. Numbers off the diagonal are mistakes.
-- **On-device performance**: Edge Impulse's estimate of how fast the model runs and how much memory it needs on a small device.
+- The **score** at the top shows how well the boxes match. Higher is better.
+- The **confusion matrix** shows which gestures get mixed up. Rock and scissors are often confused: add more photos of the one that's weaker.
+- **On-device performance** estimates how fast the model runs and how much memory it needs.
 
 </details>
 
@@ -118,14 +90,7 @@ Aim for **85% or more**. Lower? Add more varied photos and train again.
 ## Step 5: Test
 
 1. Open **Model testing** and click **Classify all**. The model is checked on photos it has never seen.
-
-   ![Model testing: results for each test photo and the overall accuracy](/img/edge-impulse/model-testing.png)
-
 2. Plug the USB camera back into the **hub**.
-
-:::note
-Nothing to classify? Your test set is empty: go to **Dashboard** → **Perform train / test split**, then train again.
-:::
 
 ---
 
@@ -133,44 +98,47 @@ Nothing to classify? Your test set is empty: go to **Dashboard** → **Perform t
 
 ### Import the App
 
-**[Download `edge-ai-led-alert.zip`](pathname:///apps/edge-ai-led-alert.zip)**
+**[Download `rps-color-light.zip`](pathname:///apps/rps-color-light.zip)**
 
 1. In App Lab, open **Apps**, click the arrow on **Create new App**, and choose **Import or install App**.
 
    ![App Lab Apps page: Create new App menu with Import or install App highlighted](/img/app-lab/import-app.png)
 
-2. Select `edge-ai-led-alert.zip` and open **Edge AI LED Alert** from **My Apps**.
+2. Select `rps-color-light.zip` and open **Rock Paper Scissors Light** from **My Apps**.
 
 ### Select your model
 
-1. Under **Bricks**, click **Video Image Classification** → **AI Models**.
+1. Under **Bricks**, click **Video Object Detection** → **AI Models**.
 
-   ![A Brick's AI Models tab in App Lab (shown here on the Video Object Detection Brick)](/img/app-lab/ai-models-tab.png)
+   ![The Video Object Detection Brick's AI Models tab in App Lab](/img/app-lab/ai-models-tab.png)
 
 2. Sign in with your **Arduino** account, then **Connect to Edge Impulse**.
-3. Find your project's model and click **Download**.
+3. Find your rock-paper-scissors model and click **Download**.
 4. Open **Brick Configuration**, select your model, and click **Save**.
 
 ### Run
 
 1. Check App Lab is connected over the **network**, with the camera on the hub.
 2. Click **Run** and open the web page link.
-3. Show your object to the camera: its label appears on the page and **the LED turns on**. Take it away: the LED turns off.
+3. Show ✊ rock: a box appears around your hand and the RGB LED turns **red**. ✋ paper: **green**. ✌️ scissors: **blue**. Hide your hand: the LED turns off.
 
-:::warning[Check the labels]
-You should see **your** labels (`cup`, `background`). If you see `person` / `non person`, your model isn't selected: repeat **Select your model** and click **Save**.
-:::
+<details>
+<summary>Optional: the same model in the Session 2 example</summary>
+
+Your model works in any App with a **Video Object Detection** Brick. In **Inspirations**, open **Detect Objects on Camera**, make a copy of it, select your model in its Brick, and click **Run**. Same App, new model: it now finds hands instead of cups and people.
+
+</details>
 
 ---
 
 ## ✅ Check
 
-- [ ] Your model has two classes, with 85% accuracy or more.
-- [ ] The web page shows **your** labels, computed on the UNO Q.
-- [ ] The LED turns on when your object is in view.
+- [ ] Your cloned project has your own photos, with boxes, for all three gestures.
+- [ ] The web page shows boxes labelled `rock`, `paper` or `scissors`, computed on the UNO Q.
+- [ ] The RGB LED turns red, green and blue.
 
-:::tip[Model not working?]
-Keep going with the default **person-classification** model: skip **Select your model**, run the App, and step in front of the camera. See [Troubleshooting](/troubleshooting#your-model).
+:::tip[Short on time?]
+Skip Steps 2 and 3: train the cloned project as it is, and run that model. It works, just less well for your hand and your table. See [Troubleshooting](/troubleshooting#your-model).
 :::
 
 Next: [Make It Act](/led-alert)

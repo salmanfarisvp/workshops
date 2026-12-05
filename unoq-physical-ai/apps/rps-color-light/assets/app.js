@@ -18,13 +18,13 @@ ui.on_message('classifications', async message => {
 
 // Start the application
 initializeConfidenceSlider();
-updateFeedback(false);
+updateFeedback(null);
 renderClasses();
 
 // Popover logic
 const confidencePopoverText =
   'Minimum confidence score for a result. Lower values show more results but may include false positives.';
-const feedbackPopoverText = 'When the model sees something other than background, an animation appears here.';
+const feedbackPopoverText = 'The colour the RGB LED on the board shows: rock red, paper green, scissors blue.';
 
 document.querySelectorAll('.info-btn.confidence').forEach(img => {
   const popover = img.nextElementSibling;
@@ -62,55 +62,61 @@ function onUIDisconnected() {
   }
 }
 
-function updateFeedback(hasDetections) {
-  const greetings = ['Object detected!', 'I see something!', 'Gotcha!'];
-  if (hasDetections) {
-    const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+// Same mapping as python/main.py and sketch/sketch.ino
+const GESTURES = {
+  rock: { emoji: '✊', color: '#e53935', name: 'Red' },
+  paper: { emoji: '✋', color: '#43a047', name: 'Green' },
+  scissors: { emoji: '✌️', color: '#1e88e5', name: 'Blue' },
+};
+let currentGesture = null;
+let lastSeen = 0;
+
+function updateFeedback(gesture) {
+  const g = GESTURES[gesture];
+  if (g) {
     feedbackContentElement.innerHTML = `
-            <img src="img/hand.gif" alt="Hand">
-            <p>${randomGreeting}</p>
+            <div style="font-size:56px;line-height:1">${g.emoji}</div>
+            <div style="width:56px;height:56px;border-radius:50%;margin:12px auto;background:${g.color};box-shadow:0 0 24px ${g.color}"></div>
+            <p class="detection-text">${gesture}: ${g.name}</p>
         `;
   } else {
     feedbackContentElement.innerHTML = `
             <img src="img/stars.svg" alt="Stars">
-            <p class="feedback-text">System response will appear here</p>
+            <p class="feedback-text">Show rock, paper or scissors</p>
         `;
   }
 }
-
-let lastChangeTimestamp = 0;
-let currentState = 'non-person';
-const UPDATE_INTERVAL = 2000; // 2 seconds
 
 function printClassifications(newDetection) {
   scans.unshift(newDetection);
   if (scans.length > MAX_RECENT_SCANS) {
     scans.pop();
   }
-
-  // Parsing and handling the result for display
   try {
     const detections = JSON.parse(newDetection);
-    const BACKGROUND = ['background', 'non person'];
-    const personDetection = detections.find(d => d.content && !BACKGROUND.includes(d.content.toLowerCase()));
-    const newState = personDetection ? 'person' : 'non-person';
-    const now = Date.now();
-
-    if (newState !== currentState && now - lastChangeTimestamp > UPDATE_INTERVAL) {
-      showDetection(newState);
-      currentState = newState;
-      lastChangeTimestamp = now;
+    const best = detections
+      .filter(d => d.content && GESTURES[d.content.toLowerCase()])
+      .sort((a, b) => b.confidence - a.confidence)[0];
+    if (best) {
+      lastSeen = Date.now();
+      const gesture = best.content.toLowerCase();
+      if (gesture !== currentGesture) {
+        currentGesture = gesture;
+        updateFeedback(gesture);
+      }
     }
   } catch {
-    // In case of parsing error, show neutral state
-    const now = Date.now();
-    if ('non-person' !== currentState && now - lastChangeTimestamp > UPDATE_INTERVAL) {
-      showDetection('non-person');
-      currentState = 'non-person';
-      lastChangeTimestamp = now;
-    }
+    // ignore malformed messages
   }
 }
+
+// The board only sends results when it sees something: clear the colour after a pause
+setInterval(() => {
+  if (currentGesture && Date.now() - lastSeen > 1500) {
+    currentGesture = null;
+    updateFeedback(null);
+  }
+}, 500);
 
 function renderClasses() {
   // Clear the list
@@ -243,40 +249,7 @@ function resetConfidence() {
   const confidenceSlider = document.getElementById('confidenceSlider');
   const confidenceInput = document.getElementById('confidenceInput');
 
-  confidenceSlider.value = '0.5';
-  confidenceInput.value = '0.50';
+  confidenceSlider.value = '0.6';
+  confidenceInput.value = '0.60';
   updateConfidenceDisplay();
-}
-
-function showDetection(result) {
-  const display = feedbackContentElement;
-  display.innerHTML = ''; // Clear previous content
-
-  if (result === 'person') {
-    // Show hand and text as before
-    const handImg = document.createElement('img');
-    handImg.src = 'img/hand.gif';
-    handImg.alt = 'Hand';
-    handImg.style.width = '100px';
-
-    const text = document.createElement('div');
-    text.textContent = 'Person detected!';
-    text.className = 'detection-text';
-
-    display.appendChild(handImg);
-    display.appendChild(text);
-  } else {
-    // Show no-face.svg and the text "non-person detected!"
-    const starsImg = document.createElement('img');
-    starsImg.src = 'img/no-face.svg';
-    starsImg.alt = 'No-face';
-    starsImg.style.width = '100px';
-
-    const text = document.createElement('div');
-    text.textContent = 'non-person detected!';
-    text.className = 'detection-text';
-
-    display.appendChild(starsImg);
-    display.appendChild(text);
-  }
 }

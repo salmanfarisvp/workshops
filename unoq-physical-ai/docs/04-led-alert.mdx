@@ -4,12 +4,12 @@ title: 4. Make It Act
 
 # Session 4: Make It Act (30 min)
 
-**Goal:** understand how the App turns a prediction into the LED switching, then change the code.
+**Goal:** understand how the App turns a gesture into a colour, then change the code.
 
-You already ran **Edge AI LED Alert** with your model in Session 3. Now open it up.
+You already ran **Rock Paper Scissors Light** with your model in Session 3. Now open it up.
 
 ```
-  Camera  →  Your model (Python)  →  "cup"?  →  Bridge  →  sketch  →  💡 LED on
+  Camera  →  Your model  →  "rock"?  →  Python  →  Bridge  →  sketch  →  🔴 RGB LED
 ```
 
 ---
@@ -19,10 +19,10 @@ You already ran **Edge AI LED Alert** with your model in Session 3. Now open it 
 | Step | Where | What happens |
 |---|---|---|
 | 1. Download | Edge Impulse → UNO Q | App Lab fetches your trained model and stores it on the board. |
-| 2. Every frame | **Linux side** | The **Video Image Classification** Brick grabs a camera frame, shrinks it to 96 × 96, and runs your model. |
-| 3. Result | Linux side | The model gives a confidence for each label, for example `{"cup": 0.94}`. |
-| 4. Decide | `python/main.py` | Your Python decides what to do. |
-| 5. Act | **Microcontroller** | The sketch switches the LED. |
+| 2. Every frame | **Linux side** | The **Video Object Detection** Brick grabs a camera frame and runs your model on it. |
+| 3. Result | Linux side | The model returns each hand it finds, with a label, a box and a confidence. |
+| 4. Decide | `python/main.py` | Python picks the gesture and its colour. |
+| 5. Act | **Microcontroller** | The sketch switches the RGB LED. |
 
 The microcontroller never runs the model: it only acts on the result.
 
@@ -33,77 +33,73 @@ The microcontroller never runs the model: it only acts on the result.
 ### `python/main.py` (simplified)
 
 ```python
-# Runs the model chosen in the Brick. Ignore results below 50% confidence.
-detection_stream = VideoImageClassification(confidence=0.5, debounce_sec=0.5)
+# Runs the model chosen in the Brick. Ignore results below 60% confidence.
+detection_stream = VideoObjectDetection(confidence=0.6, debounce_sec=0.0)
 
-# Classes that mean "nothing to see". Everything else turns the LED on.
-BACKGROUND_LABELS = {"background", "non person"}
+# Each gesture has a number the sketch understands: 0 = LED off.
+COLORS = {"rock": 1, "paper": 2, "scissors": 3}   # 1 red, 2 green, 3 blue
 
-def on_results(classifications: dict):          # e.g. {"cup": 0.94}
-    found = [label for label in classifications if label.lower() not in BACKGROUND_LABELS]
-    set_led(len(found) > 0)
+def on_detections(detections: dict):              # e.g. {"rock": 0.91}
+    found = {label: conf for label, conf in detections.items() if label in COLORS}
+    best = max(found, key=found.get)              # most confident gesture
+    Bridge.call("set_color", COLORS[best])        # call the sketch over the Bridge
 
-def set_led(on: bool):
-    Bridge.call("control_led", 1 if on else 0)   # call the sketch over the Bridge
-
-detection_stream.on_detect_all(on_results)       # run on_results for every prediction
+detection_stream.on_detect_all(on_detections)     # run for every frame with a detection
 ```
+
+The real file also waits for the **same gesture 3 frames in a row** before changing colour (`STABLE_FRAMES`), so the LED doesn't flicker. It turns the LED **off** when no hand is seen for 1 second (`OFF_AFTER_SEC`).
 
 ### `sketch/sketch.ino`
 
 ```cpp
 #include <Arduino_RouterBridge.h>
 
-void control_led(int state) {
-  digitalWrite(LED_BUILTIN, state == 1 ? LOW : HIGH);   // LOW = on
+void show(bool red, bool green, bool blue) {
+  digitalWrite(LED3_R, red   ? LOW : HIGH);   // LOW = on
+  digitalWrite(LED3_G, green ? LOW : HIGH);
+  digitalWrite(LED3_B, blue  ? LOW : HIGH);
+}
+
+void set_color(int gesture) {                  // Python calls this
+  if (gesture == 1)      show(true, false, false);   // rock: red
+  else if (gesture == 2) show(false, true, false);   // paper: green
+  else if (gesture == 3) show(false, false, true);   // scissors: blue
+  else                   show(false, false, false);  // off
 }
 
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  // pinMode(...) for the three pins
   Bridge.begin();
-  Bridge.provide_safe("control_led", control_led);
+  Bridge.provide_safe("set_color", set_color);
 }
-
-void loop() {}
 ```
 
 This is the full Edge AI loop: **sense → infer → decide → act**, all on the board.
 
 ---
 
-## Challenge 1: Only alert when the model is sure
+## Challenge 1: Your own colours
 
-In `main.py`, change the `found` line in `on_results` so the LED waits for 80% confidence:
-
-```python
-found = [label for label, conf in classifications.items()
-         if label.lower() not in BACKGROUND_LABELS and conf >= 0.8]
-```
-
-Click **Run**. Move your object far away: does the LED stay off now?
-
-## Challenge 2: Blink instead of a steady light
-
-The model doesn't change: only the microcontroller's reaction does. In `sketch.ino`, replace `control_led` and `loop`:
+The model doesn't change: only the microcontroller's reaction does. In `sketch.ino`, change `set_color`. Mix two colours by turning on two pins:
 
 ```cpp
-bool alert = false;
-
-void control_led(int state) {
-  alert = (state == 1);
-}
-
-void loop() {
-  if (alert) {
-    digitalWrite(LED_BUILTIN, LOW);    // on
-    delay(150);
-    digitalWrite(LED_BUILTIN, HIGH);   // off
-    delay(150);
-  } else {
-    digitalWrite(LED_BUILTIN, HIGH);   // off
-  }
-}
+if (gesture == 1)      show(true, false, true);    // rock: purple (red + blue)
+else if (gesture == 2) show(true, true, false);    // paper: yellow (red + green)
+else if (gesture == 3) show(true, true, true);     // scissors: white
 ```
+
+Click **Run** and try each gesture.
+
+## Challenge 2: Faster or steadier
+
+At the top of `main.py`:
+
+```python
+STABLE_FRAMES = 3       # try 1: faster, but may flicker. Try 6: steadier, but slower.
+OFF_AFTER_SEC = 1.0     # try 3.0: the colour stays after you hide your hand
+```
+
+Change one value, click **Run**, and compare. Which feels best?
 
 More challenges are on the [Take-Home](/take-home#more-challenges) page.
 
@@ -119,8 +115,8 @@ More challenges are on the [Take-Home](/take-home#more-challenges) page.
 ## What You Built Today
 
 1. Blinked the UNO Q's LED and controlled it from a web page.
-2. Connected a camera and ran a ready-made AI example on the board.
-3. **Trained your own model** in Edge Impulse with transfer learning, and ran it on the UNO Q.
-4. Turned a prediction into an **action**, and changed the code that decides it.
+2. Connected a camera and ran a ready-made object detection example on the board.
+3. **Trained your own object detection model** in Edge Impulse with transfer learning, and ran it on the UNO Q.
+4. Turned each prediction into an **action**, a colour, and changed the code that decides it.
 
 Want to go further? Try the **[Take-Home Project](/take-home)** and the [Edge AI Camp docs](https://docs.edgeaicamp.in).

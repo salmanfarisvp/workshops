@@ -32,12 +32,12 @@ Check here first, then raise your hand. The **Console** at the bottom of App Lab
 
 | Problem | Fix |
 |---|---|
-| The web page shows `person` / `non person`, not your labels | The App is still using the default model. Open the **Video Image Classification** Brick → **Brick Configuration**, select **your** model and click **Save**. |
+| The web page shows `person`, `cup` and other objects, not `rock` / `paper` / `scissors` | The App is still using the default model. Open the **Video Object Detection** Brick → **Brick Configuration**, select **your** model and click **Save**. |
 | Your model isn't in the **AI Models** tab | Check you are signed in to Edge Impulse in the Brick, and that your project has finished training. |
 | Great in Edge Impulse, poor on the board | The photos don't look like the board's camera view. Add photos taken with the **USB camera**, from where it will stand, and train again. |
-| The result flickers between labels | Add more photos of the hard cases, or raise the confidence threshold on the web page. |
-| The LED is always on | The empty class isn't named `background`. Rename the label in Edge Impulse and train again, or add your name to `BACKGROUND_LABELS` in `main.py`. |
+| The result flickers between gestures | Add more photos of the gestures that get mixed up, or raise the confidence threshold on the web page. |
+| Boxes appear but the LED doesn't change | The labels must be `rock`, `paper` and `scissors`. Check them in Edge Impulse, or change `COLORS` in `main.py` to match. |
 
 ## Still stuck?
 
-You can continue with the default **person-classification** model: skip the model selection step, and step in front of the camera instead of showing your object. Session 4 works with it.
+Train the cloned rock-paper-scissors project **as it is**, without your own photos, and run that model. It works, just less well for your hand and your table. Session 4 works with it.

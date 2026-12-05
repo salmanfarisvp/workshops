@@ -1,0 +1,7 @@
+name: Rock Paper Scissors Light
+description: Show rock, paper or scissors to the camera and the RGB LED turns red, green or blue
+ports: []
+bricks:
+- arduino:video_object_detection: {}
+- arduino:web_ui: {}
+icon: ✂️

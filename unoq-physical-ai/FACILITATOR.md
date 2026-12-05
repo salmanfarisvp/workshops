@@ -12,7 +12,7 @@ What to prepare so the day runs smoothly. Participants get their own list in [Be
 
 - [ ] **Update the board** to the latest image in App Lab. The docs tell participants not to update during the session.
 - [ ] Give each board a **unique name** (for example `unoq-01` … `unoq-30`) and a **password**, and stick a label with both on the board. In Session 2 everyone picks their board from one shared list.
-- [ ] **Run each App once** on every board on the Network connection: *Detect Objects on Camera* and `edge-ai-led-alert`. The first run of a Brick can download what it needs, and 30 boards doing that at once on venue Wi-Fi is slow.
+- [ ] **Run each App once** on every board on the Network connection: *Detect Objects on Camera* and `rps-color-light` (with a trained rock-paper-scissors model, so you see the RGB LED change). The first run of a Brick can download what it needs, and 30 boards doing that at once on venue Wi-Fi is slow.
 
 ## Network
 
@@ -24,9 +24,10 @@ The one rule: each participant's **UNO Q and laptop are on the same network**.
 
 ## Fallbacks
 
-- [ ] A **public Edge Impulse project** (for example `cup` / `background`) participants can clone if their training fails. Add its link to Session 3's "Model not working?" tip.
+- [ ] The **public rock-paper-scissors project** (https://studio.edgeimpulse.com/public/903134/live) is still public and clones. Training it unchanged is the fallback for anyone stuck.
+- [ ] Clone it yourself and time a **YOLO-Pro nano** training run on a free account, with about 30 extra photos. If it's too slow with 30 people, lower the input size or the epochs in the public project.
+- [ ] Have **FOMO** as a backup learning block, tested once: it trains from the same boxes.
 - [ ] Spare data cables, cameras and a spare prepared board.
-- [ ] The default `person-classification` model works for Sessions 3–4 without training: point stuck participants to it.
 
 ## During the day
 

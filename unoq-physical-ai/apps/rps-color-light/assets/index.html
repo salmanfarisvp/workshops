@@ -9,13 +9,13 @@ SPDX-License-Identifier: MPL-2.0
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edge AI LED Alert</title>
+    <title>Rock Paper Scissors Light</title>
     <link rel="stylesheet" type="text/css" href="style.css" />
   </head>
   <body>
     <div>
       <div class="header">
-        <h1 class="arduino-text">Edge AI LED Alert</h1>
+        <h1 class="arduino-text">Rock Paper Scissors Light</h1>
         <img class="arduino-logo" src="./img/logo.svg" alt="Arduino Logo" />
       </div>
 
@@ -54,7 +54,7 @@ SPDX-License-Identifier: MPL-2.0
                       min="0"
                       max="1"
                       step="0.05"
-                      value="0.50" />
+                      value="0.60" />
                     <img src="img/icon-reset.svg" alt="Reset" class="reset-icon" />
                   </button>
                 </div>
@@ -62,8 +62,8 @@ SPDX-License-Identifier: MPL-2.0
                   <span class="confidence-limits">0</span>
                   <div class="slider-container">
                     <div class="slider-progress" id="sliderProgress"></div>
-                    <div class="confidence-value-display" id="confidenceValueDisplay">0.5</div>
-                    <input type="range" id="confidenceSlider" min="0" max="1" step="0.01" value="0.5" />
+                    <div class="confidence-value-display" id="confidenceValueDisplay">0.6</div>
+                    <input type="range" id="confidenceSlider" min="0" max="1" step="0.01" value="0.6" />
                   </div>
                   <span class="confidence-limits">1</span>
                 </div>
@@ -74,13 +74,13 @@ SPDX-License-Identifier: MPL-2.0
           <div class="container container-right">
             <div id="feedback-section" class="feedback-section">
               <div style="display: flex; align-items: center; gap: 8px; position: relative">
-                <h2 class="recent-scans-title" style="margin: 0">Feedback</h2>
+                <h2 class="recent-scans-title" style="margin: 0">LED colour</h2>
                 <img src="./img/info.svg" alt="Info" class="info-btn feedback" />
                 <div class="popover"></div>
               </div>
               <div id="feedback-content" class="feedback-content">
                 <img src="img/stars.svg" alt="Stars" />
-                <p class="feedback-text">System response will appear here</p>
+                <p class="feedback-text">Show rock, paper or scissors</p>
               </div>
             </div>
           </div>

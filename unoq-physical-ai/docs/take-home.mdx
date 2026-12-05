@@ -165,7 +165,7 @@ It is the [Session 4](/led-alert) pattern (model → Python → Bridge → sketc
 
 ## Use Your Own Model (Optional)
 
-Want the alert to fire on something else, like your object from [Session 3](/train-your-model)?
+This App uses an **image classification** model (one label for the whole picture). Your Session 3 model is **object detection**, so it doesn't drop in directly. To make the alert fire on something else, train a classification project in Edge Impulse with two classes, for example `cup` and `background`, then:
 
 1. Click the **Video Image Classification** Brick → **AI Models** → **Download** your model.
 2. Open **Brick Configuration**, select your model, and click **Save**.
@@ -211,30 +211,39 @@ Want the alert to fire on something else, like your object from [Session 3](/tra
 
 ## More Challenges
 
-Two more changes to the **Edge AI LED Alert** App from Session 4.
+Two more changes to the **Rock Paper Scissors Light** App from Session 4.
 
 ### Measure how fast the model runs
 
 Add this to `main.py` and watch the **Python** tab in the Console:
 
 ```python
-import time
 last_time = time.monotonic()
 
-def on_results(classifications: dict):
-    global last_time
+def on_detections(detections: dict):
+    global candidate, count, last_seen, last_time
     now = time.monotonic()
     print(f"{(now - last_time) * 1000:.0f} ms since the last result")
     last_time = now
     ...  # the rest of the function as before
 ```
 
-Then change `debounce_sec=0.5` to `0.1` and run again. What changes? Compare with the on-device performance estimate in Edge Impulse.
+Compare with the **on-device performance** estimate in Edge Impulse. Then try a smaller model size in Edge Impulse (or a bigger one) and see how the time changes.
 
-### React to one class only
+### Play against the board
 
-Add a third class in Edge Impulse (for example `pen`), train again, and download the new model. Then make the LED turn on **only** for `cup`:
+Let the UNO Q pick a random move each time you show a new gesture. The LED shows who won: 🟢 you, 🔴 the board, 🔵 a draw. Add this to `main.py`:
 
 ```python
-set_led("cup" in classifications)
+import random
+BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+
+def play(you):
+    board = random.choice(list(BEATS))
+    print(f"You: {you}  Board: {board}")
+    if you == board:
+        return 3                                # draw: blue
+    return 2 if BEATS[you] == board else 1      # you win: green, you lose: red
 ```
+
+Then, in `set_color`, replace `COLORS.get(gesture, 0)` with `play(gesture) if gesture else 0`. For a full game with a score board, see [example-rock-paper-scissors-uno-q](https://github.com/edgeimpulse/example-rock-paper-scissors-uno-q).

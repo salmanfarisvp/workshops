@@ -26,7 +26,7 @@
       <li>Set up the <b>Arduino UNO Q</b> in App Lab</li>
       <li>Run a ready-made <b>AI model</b> on the camera</li>
       <li><b>Train your own model</b> in Edge Impulse</li>
-      <li>Make it <b>act</b>: your model switches an LED</li>
+      <li>Make it <b>act</b>: ✊ red · ✋ green · ✌️ blue</li>
     </ul>
   </div>
 </section>
@@ -37,8 +37,8 @@
   <ol class="plan">
     <li><div><b>Meet the UNO Q</b><small>Blink · Blink LED with UI · Wi-Fi</small></div></li>
     <li><div><b>Run an AI model</b><small>connect the camera · object detection example</small></div></li>
-    <li><div><b>Train your own model</b><small>Edge Impulse · transfer learning · run it on the UNO Q</small></div></li>
-    <li><div><b>Make it act</b><small>prediction → LED · change the code</small></div></li>
+    <li><div><b>Train your own model</b><small>rock · paper · scissors in Edge Impulse · run it on the UNO Q</small></div></li>
+    <li><div><b>Make it act</b><small>gesture → RGB LED colour · change the code</small></div></li>
   </ol>
 </section>
 
@@ -57,7 +57,7 @@
     </div>
     <div>
       <p class="label">Workshop Apps · click to download</p>
-      <div class="dls"><a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a></div>
+      <div class="dls"><a class="dl" href="../../apps/rps-color-light.zip" download>⬇ rps-color-light.zip</a></div>
       <p class="label" style="margin-top:30px">On your table</p>
       <ul class="kit">
         <li>🟦 Arduino UNO Q</li>
@@ -269,7 +269,7 @@
 <section class="dark divider nobar">
   <p class="num">Session 3 · 90 min</p>
   <h1>Train your<br>own model</h1>
-  <p>An image classifier for one object, built in Edge Impulse.</p>
+  <p>Rock, paper, scissors: an object detection model built in Edge Impulse.</p>
 </section>
 
 <section>
@@ -277,7 +277,7 @@
   <h2>Why Edge Impulse?</h2>
   <div class="grid4">
     <div class="card"><h3>🧩 Easy</h3><p>All in the browser. No ML experience needed.</p></div>
-    <div class="card"><h3>📷 Any camera</h3><p>Laptop camera or phone: photos go straight into your project.</p></div>
+    <div class="card"><h3>📋 Clone &amp; improve</h3><p>Start from a public project, add your own photos.</p></div>
     <div class="card"><h3>📏 Made for devices</h3><p>Shows if the model is small and fast enough.</p></div>
     <div class="card hl"><h3>🔌 App Lab</h3><p>Sign in from the Brick. Your model appears there.</p></div>
   </div>
@@ -285,40 +285,23 @@
 
 <section>
   <span class="chip">Session 3</span>
-  <h2>The Edge Impulse flow</h2>
-  <div class="flow">
-    <div class="b"><span class="mono" style="color:var(--teal)">1</span>Collect<small>photos + label</small></div><div class="ar">→</div>
-    <div class="b"><span class="mono" style="color:var(--teal)">2</span>Impulse<small>image size + learning block</small></div><div class="ar">→</div>
-    <div class="b"><span class="mono" style="color:var(--teal)">3</span>Train<small>the model learns</small></div><div class="ar">→</div>
-    <div class="b"><span class="mono" style="color:var(--teal)">4</span>Test<small>on photos it hasn't seen</small></div><div class="ar">→</div>
-    <div class="b t"><span class="mono">5</span>Deploy<small>from the App Lab Brick</small></div>
+  <h2>Your model: rock · paper · scissors</h2>
+  <div class="grid3">
+    <div class="card"><h3>✊ <code>rock</code></h3><p>🔴 Red</p></div>
+    <div class="card"><h3>✋ <code>paper</code></h3><p>🟢 Green</p></div>
+    <div class="card"><h3>✌️ <code>scissors</code></h3><p>🔵 Blue</p></div>
   </div>
-  <div class="flow" style="margin-top:70px">
-    <div class="b tl">Edge Impulse project</div><div class="ar">→</div>
-    <div class="b">Brick: sign in</div><div class="ar">→</div>
-    <div class="b">Download</div><div class="ar">→</div>
-    <div class="b">Brick Configuration</div><div class="ar">→</div>
-    <div class="b t">Run</div>
-  </div>
-</section>
-
-<section>
-  <span class="chip">Session 3</span>
-  <h2>Two classes</h2>
-  <div class="two">
-    <div class="card hl"><h3>☕ Your object</h3><p>for example <code>cup</code></p><p class="muted">~40 photos: angles, distances, light</p></div>
-    <div class="card"><h3>🫥 background</h3><p>the same scene, <b>nothing</b> in it</p><p class="muted">~40 photos</p></div>
-  </div>
-  <div class="rule"><b>Name the empty class exactly <code>background</code>.</b> The LED alert App lights the LED for every other class.</div>
+  <p class="callout">Object detection: a box and a label around each hand, like Session 2, with your own model.</p>
 </section>
 
 <section>
   <span class="chip">Session 3</span>
   <h2>In Edge Impulse Studio</h2>
   <ol class="steps">
-    <li><b>Data acquisition</b><span>USB camera on the laptop → Connect to your computer</span></li>
-    <li><b>Impulse design</b><span>96×96 · Image · Transfer Learning (Images)</span></li>
-    <li><b>Generate features → Save &amp; train</b><span>aim for 85%+ accuracy</span></li>
+    <li><b>Clone the public project</b><span>photos from many hands, boxes already drawn</span></li>
+    <li><b>Data acquisition</b><span>USB camera on the laptop · ~10 photos per gesture</span></li>
+    <li><b>Labeling queue</b><span>drag a box around the hand · type the label · Save labels</span></li>
+    <li><b>Generate features → Object detection</b><span>YOLO-Pro · nano · Save &amp; train</span></li>
     <li><b>Model testing</b><span>Classify all · on photos it hasn't seen</span></li>
   </ol>
 </section>
@@ -327,32 +310,21 @@
   <span class="chip">Session 3</span>
   <h2>Why Transfer Learning?</h2>
   <div class="flow">
-    <div class="b tl">🧠 A model trained on<small>millions of images · knows edges, shapes, textures</small></div><div class="ar">+</div>
-    <div class="b">📷 Your ~80 photos<small>cup · background</small></div><div class="ar">→</div>
+    <div class="b tl">🧠 YOLO-Pro, pretrained<small>already knows edges, shapes, hands</small></div><div class="ar">+</div>
+    <div class="b">📷 Cloned + your photos<small>rock · paper · scissors</small></div><div class="ar">→</div>
     <div class="b t">Your model<small>in a few minutes</small></div>
   </div>
-  <p class="callout">Don't start from zero: reuse what a big model already knows, and teach it only your object.</p>
-</section>
-
-<section>
-  <span class="chip">Session 3</span>
-  <h2>What you'll see in Edge Impulse</h2>
-  <div class="shots">
-    <figure><img src="{{IMG:img/edge-impulse/data-acquisition.png}}" alt=""><figcaption><b>1</b> Data acquisition: photos + labels</figcaption></figure>
-    <figure><img src="{{IMG:img/edge-impulse/create-impulse.png}}" alt=""><figcaption><b>2</b> Create impulse: 96×96 · Image · Transfer Learning</figcaption></figure>
-    <figure><img src="{{IMG:img/edge-impulse/training-results.png}}" alt=""><figcaption><b>3</b> Train: accuracy + confusion matrix</figcaption></figure>
-    <figure><img src="{{IMG:img/edge-impulse/model-testing.png}}" alt=""><figcaption><b>4</b> Model testing: Classify all</figcaption></figure>
-  </div>
+  <p class="callout">Don't start from zero: reuse what a big model already knows, and teach it only your gestures.</p>
 </section>
 
 <section>
   <span class="chip">Session 3</span>
   <h2>Run it on the UNO Q</h2>
   <ol class="steps">
-    <li><b>Import <a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a></b><span>Apps → Create new App ▾ → Import or install App</span></li>
-    <li><b>Video Image Classification Brick → AI Models</b><span>sign in → Connect to Edge Impulse → Download</span></li>
+    <li><b>Import <a class="dl" href="../../apps/rps-color-light.zip" download>⬇ rps-color-light.zip</a></b><span>Apps → Create new App ▾ → Import or install App</span></li>
+    <li><b>Video Object Detection Brick → AI Models</b><span>sign in → Connect to Edge Impulse → Download</span></li>
     <li><b>Brick Configuration</b><span>select your model → Save</span></li>
-    <li><b>Run</b><span>show the object: your label appears and the LED turns on</span></li>
+    <li><b>Run</b><span>✊ red · ✋ green · ✌️ blue · no hand: off</span></li>
   </ol>
 </section>
 
@@ -360,7 +332,7 @@
 <section class="dark divider nobar">
   <p class="num">Session 4 · 30 min</p>
   <h1>Make it act</h1>
-  <p>How a prediction turns on the LED, and how to change it.</p>
+  <p>How a gesture becomes a colour, and how to change it.</p>
 </section>
 
 <section>
@@ -369,24 +341,24 @@
   <div class="flow" style="margin-top:0;margin-bottom:50px">
     <div class="b">📷 Camera</div><div class="ar">→</div>
     <div class="b tl">Your model<small>Linux side</small></div><div class="ar">→</div>
-    <div class="b o">not background?<small>Python</small></div><div class="ar">→</div>
+    <div class="b o">which gesture?<small>Python</small></div><div class="ar">→</div>
     <div class="b">Bridge</div><div class="ar">→</div>
-    <div class="b t">💡 LED<small>microcontroller</small></div>
+    <div class="b t">🔴🟢🔵 RGB LED<small>microcontroller</small></div>
   </div>
 <pre class="snip"><span class="c"># python/main.py</span>
-found = [l <span class="k">for</span> l <span class="k">in</span> classifications <span class="k">if</span> l <span class="k">not in</span> BACKGROUND_LABELS]
-Bridge.call(<span class="s">"control_led"</span>, 1 <span class="k">if</span> found <span class="k">else</span> 0)
+COLORS = {<span class="s">"rock"</span>: 1, <span class="s">"paper"</span>: 2, <span class="s">"scissors"</span>: 3}
+Bridge.call(<span class="s">"set_color"</span>, COLORS[best])
 
 <span class="c">// sketch/sketch.ino</span>
-Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
+Bridge.provide_safe(<span class="s">"set_color"</span>, set_color);</pre>
 </section>
 
 <section>
   <span class="chip">Session 4</span>
   <h2>Change the code</h2>
   <div class="two">
-    <div class="card hl"><h3>1 · Only when sure</h3><p>Python: turn on the LED only at <b>80%</b> confidence</p><p class="muted">add <code>conf &gt;= 0.8</code> to <code>found</code></p></div>
-    <div class="card"><h3>2 · Blink</h3><p>Sketch: blink the LED instead of a steady light</p><p class="muted">same model, new reaction</p></div>
+    <div class="card hl"><h3>1 · Your own colours</h3><p>Sketch: mix pins for purple, yellow, white</p><p class="muted">same model, new reaction</p></div>
+    <div class="card"><h3>2 · Faster or steadier</h3><p>Python: change <code>STABLE_FRAMES</code> and <code>OFF_AFTER_SEC</code></p><p class="muted">flicker vs. speed</p></div>
   </div>
 </section>
 
@@ -411,7 +383,7 @@ Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
     <div><b>👁️ Sense</b>USB camera</div>
     <div><b>🧠 Infer</b>your Edge Impulse model, on the board</div>
     <div><b>🤔 Decide</b>Python</div>
-    <div><b>💡 Act</b>the LED, over the Bridge</div>
+    <div><b>💡 Act</b>the RGB LED, over the Bridge</div>
   </div>
 </section>
 
