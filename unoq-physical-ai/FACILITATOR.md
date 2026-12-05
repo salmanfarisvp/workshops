@@ -32,5 +32,5 @@ The one rule: each participant's **UNO Q and laptop are on the same network**.
 ## During the day
 
 - At the end of each session, ask everyone to finish the **Your Turn** checklist and raise a hand when done. Helpers go to the hands that stay down.
-- Session 1 usually runs long. Recover the time from the Session 4 challenges, not from Session 3 (training).
+- Session 1 usually runs long. Recover the time from Session 4, not from Session 3 (training).
 - Point people to the **Troubleshooting** page before helping one-to-one.

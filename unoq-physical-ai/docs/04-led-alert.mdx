@@ -4,9 +4,9 @@ title: 4. Make It Act
 
 # Session 4: Make It Act (30 min)
 
-**Goal:** understand how the App turns a gesture into a colour, then change the code.
+**Goal:** understand how the App turns a gesture into a colour.
 
-You already ran **Rock Paper Scissors Light** with your model in Session 3. Now open it up.
+You already ran **Rock Paper Scissors Light** with your model in Session 3. Now open `python/main.py` and `sketch/sketch.ino` in App Lab and follow along.
 
 ```
   Camera  →  Your model  →  "rock"?  →  Python  →  Bridge  →  sketch  →  🔴 RGB LED
@@ -78,74 +78,19 @@ This is the full Edge AI loop: **sense → infer → decide → act**, all on th
 
 ---
 
-## Challenge 1: Your own colours
+## Get the Complete App
 
-The model doesn't change: only the microcontroller's reaction does. In `sketch.ino`, change `set_color`. Mix two colours by turning on two pins:
+The full App Lab project (Python, sketch, web page and Bricks) is ready to download and import. Keep it to build your own projects.
 
-```cpp
-if (gesture == 1)      show(true, false, true);    // rock: purple (red + blue)
-else if (gesture == 2) show(true, true, false);    // paper: yellow (red + green)
-else if (gesture == 3) show(true, true, true);     // scissors: white
-```
+**[⬇ Download `rps-color-light.zip`](pathname:///apps/rps-color-light.zip)**
 
-Click **Run** and try each gesture.
-
-## Challenge 2: Faster or steadier
-
-At the top of `main.py`:
-
-```python
-STABLE_FRAMES = 3       # try 1: faster, but may flicker. Try 6: steadier, but slower.
-OFF_AFTER_SEC = 1.0     # try 3.0: the colour stays after you hide your hand
-```
-
-Change one value, click **Run**, and compare. Which feels best?
-
-## More Challenges (Optional)
-
-Two more changes to try in the same App, here or at home.
-
-### Measure how fast the model runs
-
-Add this to `main.py` and watch the **Python** tab in the Console:
-
-```python
-last_time = time.monotonic()
-
-def on_detections(detections: dict):
-    global candidate, count, last_seen, last_time
-    now = time.monotonic()
-    print(f"{(now - last_time) * 1000:.0f} ms since the last result")
-    last_time = now
-    ...  # the rest of the function as before
-```
-
-Compare with the **on-device performance** estimate in Edge Impulse. Then try a smaller model size in Edge Impulse (or a bigger one) and see how the time changes.
-
-### Play against the board
-
-Let the UNO Q pick a random move each time you show a new gesture. The LED shows who won: 🟢 you, 🔴 the board, 🔵 a draw. Add this to `main.py`:
-
-```python
-import random
-BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
-
-def play(you):
-    board = random.choice(list(BEATS))
-    print(f"You: {you}  Board: {board}")
-    if you == board:
-        return 3                                # draw: blue
-    return 2 if BEATS[you] == board else 1      # you win: green, you lose: red
-```
-
-Then, in `set_color`, replace `COLORS.get(gesture, 0)` with `play(gesture) if gesture else 0`. For a full game with a score board, see [example-rock-paper-scissors-uno-q](https://github.com/edgeimpulse/example-rock-paper-scissors-uno-q).
+To import it: in App Lab, open **Apps** → arrow on **Create new App** → **Import or install App** → select the `.zip`.
 
 ---
 
 ## ✅ Check
 
 - [ ] You can point to where the model runs, where Python decides, and where the LED is switched.
-- [ ] One challenge works on your board.
 
 ---
 
@@ -154,6 +99,6 @@ Then, in `set_color`, replace `COLORS.get(gesture, 0)` with `play(gesture) if ge
 1. Blinked the UNO Q's LED and controlled it from a web page.
 2. Connected a camera and ran a ready-made object detection example on the board.
 3. **Trained your own object detection model** in Edge Impulse with transfer learning, and ran it on the UNO Q.
-4. Turned each prediction into an **action**, a colour, and changed the code that decides it.
+4. Turned each prediction into an **action**: a colour on the RGB LED.
 
 Want to go further? See the [Edge AI Camp docs](https://docs.edgeaicamp.in) and the [Edge Impulse rock-paper-scissors game](https://github.com/edgeimpulse/example-rock-paper-scissors-uno-q) for the UNO Q.
