@@ -109,9 +109,12 @@ You switch to Setup B in [Session 2](/intro-to-ai#switch-to-setup-b-network--usb
 1. Open **Arduino App Lab** on your laptop.
 2. Plug the UNO Q into your laptop with the USB-C cable.
 3. Wait until App Lab shows the board as connected.
-4. If App Lab asks to **update** the board, click **Skip**.
-5. Sign in with your **Arduino** account.
-6. If App Lab asks you to set a **board password** and **Wi-Fi network**, do it now and write the password down. You need both for Setup B.
+4. Sign in with your **Arduino** account.
+5. Check the **board name** App Lab shows matches the **label on your board**. In Session 2 you pick your board from a list of everyone's boards by this name.
+
+:::note[Board update]
+The boards were updated before the workshop. If App Lab still asks to **update**, ask a helper before you click anything: an update takes several minutes.
+:::
 
 :::tip
 Board not detected? Try a different USB-C cable (many are charge-only), then a different USB port, then restart App Lab.
@@ -119,7 +122,24 @@ Board not detected? Try a different USB-C cable (many are charge-only), then a d
 
 ---
 
-## Step 2: Blink
+## Step 2: Connect the board to Wi-Fi
+
+You need this from Session 2 on, when the camera takes the USB-C port and App Lab reaches the board over Wi-Fi. Do it now, while the cable is plugged in.
+
+1. In App Lab, open the board's settings (click the **board name** in the bottom status bar).
+
+   ![App Lab status bar with the board selector highlighted](/img/app-lab/statusbar-board.png)
+
+2. Join the **workshop Wi-Fi**: the **same network as your laptop**. The name and password are on the screen at the front.
+3. If App Lab asks you to set a **board password**, set one and write it down. You need it in Session 2.
+
+:::warning
+Your laptop must be on the workshop Wi-Fi too, not a phone hotspot or another network. If the two are on different networks, App Lab can't find the board in Session 2.
+:::
+
+---
+
+## Step 3: Blink
 
 1. In the left sidebar, open **Learn and explore** → **Inspirations** → **Blink LED from Python**.
 
@@ -161,7 +181,8 @@ This is the same structure every AI App uses today: a web page, Python with Bric
 
 ## Your Turn
 
-- [ ] App Lab shows the UNO Q as connected.
+- [ ] App Lab shows the UNO Q as connected, with the name on your board's label.
+- [ ] The UNO Q is on the workshop Wi-Fi.
 - [ ] **Blink LED from Python** runs on the board.
 - [ ] **Blink LED with UI**: the button on the web page switches the LED.
 

@@ -27,6 +27,7 @@ Edit `slides/deck.html` for content and `slides/theme.css` for styling.
 ## Structure
 
 - `docs/`: workshop pages (`intro.mdx` is the home page)
+- `FACILITATOR.md`: board, network and fallback prep for running the workshop
 - `apps/`: App Lab Apps participants import (zipped automatically)
 - `static/img/setup/`: board setup diagrams
 - `slides/`: deck source (content, theme, reveal.js, fonts)
