@@ -4,6 +4,7 @@
 const sidebars = {
   workshopSidebar: [
     {type: 'doc', id: 'intro', label: '⚡ Overview'},
+    {type: 'doc', id: 'before-you-arrive', label: '🎒 Before You Arrive'},
     {
       type: 'category',
       label: '🧭 Sessions',
@@ -11,12 +12,11 @@ const sidebars = {
       items: [
         'arduino-uno-q',
         'intro-to-ai',
-        'edge-impulse',
         'train-your-model',
         'led-alert',
-        'final-project',
       ],
     },
+    {type: 'doc', id: 'troubleshooting', label: '🛠️ Troubleshooting'},
   ],
 };
 

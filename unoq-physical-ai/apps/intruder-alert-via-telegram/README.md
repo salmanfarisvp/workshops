@@ -1,5 +1,0 @@
-# 😀 Intruder Alert via Telegram
-
-
-
-

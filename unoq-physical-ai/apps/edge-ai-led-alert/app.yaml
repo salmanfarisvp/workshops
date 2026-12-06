@@ -1,8 +1,0 @@
-name: Edge AI LED Alert
-description: Turn on the LED when your Edge Impulse model sees anything other than background
-ports: []
-bricks:
-- arduino:video_image_classification:
-    model: person-classification
-- arduino:web_ui: {}
-icon: 💡

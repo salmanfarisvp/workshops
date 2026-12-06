@@ -2,7 +2,7 @@
 
 <!-- COVER -->
 <section class="dark cover nobar">
-  <p class="kick">One-day workshop · 3–4 hours</p>
+  <p class="kick">One-day workshop · about 3½ hours</p>
   <h1>UNO Q<br><span>Physical AI</span></h1>
   <p class="sub">Edge AI with Arduino UNO Q × Edge Impulse</p>
   <p class="who">Salman Faris · salmanfarisvp.com/workshops</p>
@@ -26,7 +26,7 @@
       <li>Set up the <b>Arduino UNO Q</b> in App Lab</li>
       <li>Run a ready-made <b>AI model</b> on the camera</li>
       <li><b>Train your own model</b> in Edge Impulse</li>
-      <li>Make it <b>act</b>: an LED and a Telegram photo</li>
+      <li>Make it <b>act</b>: ✊ red · ✋ green · ✌️ blue</li>
     </ul>
   </div>
 </section>
@@ -35,12 +35,10 @@
 <section>
   <h2>Today's plan</h2>
   <ol class="plan">
-    <li><div><b>Arduino, UNO Q &amp; App Lab</b><small>Blink · Blink LED with UI</small></div></li>
-    <li><div><b>Intro to AI</b><small>object detection on the camera</small></div></li>
-    <li><div><b>Intro to Edge Impulse</b><small>how a model is made</small></div></li>
-    <li><div><b>Train your own model</b><small>collect · train · deploy</small></div></li>
-    <li><div><b>LED alert</b><small>your model turns on an LED</small></div></li>
-    <li><div><b>Final project</b><small>intruder alert on Telegram</small></div></li>
+    <li><div><b>Meet the UNO Q</b><small>Blink · Blink LED with UI · Wi-Fi</small></div></li>
+    <li><div><b>Run an AI model</b><small>connect the camera · object detection example</small></div></li>
+    <li><div><b>Train your own model</b><small>rock · paper · scissors in Edge Impulse · run it on the UNO Q</small></div></li>
+    <li><div><b>Make it act</b><small>gesture → RGB LED colour</small></div></li>
   </ol>
 </section>
 
@@ -54,19 +52,19 @@
         <li><b>Arduino App Lab</b><span>desktop app · docs.arduino.cc/software/app-lab</span></li>
         <li><b>Arduino account</b><span>free · sign in inside App Lab</span></li>
         <li><b>Edge Impulse account</b><span>free · studio.edgeimpulse.com</span></li>
-        <li><b>Telegram app</b><span>on your phone · for the final project</span></li>
+        <li><b>Wi-Fi</b><span>your phone hotspot · or <code>UNOQ</code> / <code>arduinounoq</code></span></li>
       </ol>
     </div>
     <div>
       <p class="label">Workshop Apps · click to download</p>
-      <div class="dls"><a class="dl" href="../../apps/edge-ai-classifier.zip" download>⬇ edge-ai-classifier.zip</a><a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a><a class="dl" href="../../apps/intruder-alert-via-telegram.zip" download>⬇ intruder-alert-via-telegram.zip</a></div>
+      <div class="dls"><a class="dl" href="../../apps/rps-color-light.zip" download>⬇ rps-color-light.zip</a></div>
       <p class="label" style="margin-top:30px">On your table</p>
       <ul class="kit">
         <li>🟦 Arduino UNO Q</li>
         <li>🔌 USB-C <b>data</b> cable</li>
         <li>📷 USB camera</li>
         <li>🧩 USB-C hub with power input + adapter</li>
-        <li>💻 Laptop on Wi-Fi</li>
+        <li>💻 Laptop</li>
       </ul>
     </div>
   </div>
@@ -74,9 +72,9 @@
 
 <!-- ================= SESSION 1 ================= -->
 <section class="dark divider nobar">
-  <p class="num">Session 1 · 35 min</p>
-  <h1>Arduino, UNO Q<br>&amp; App Lab</h1>
-  <p>Meet the board, then blink an LED: locally and from the cloud.</p>
+  <p class="num">Session 1 · 30 min</p>
+  <h1>Meet the<br>UNO Q</h1>
+  <p>Meet the board, then blink an LED: from Python and from a web page.</p>
 </section>
 
 <section class="dark specs nobar">
@@ -115,29 +113,14 @@
     <tr><th>Part</th><th>What it does</th></tr>
     <tr><td><code>python/main.py</code></td><td>Python, runs on the Linux side</td></tr>
     <tr><td><code>sketch/sketch.ino</code></td><td>Arduino sketch, runs on the microcontroller</td></tr>
-    <tr><td>Bricks</td><td>Ready-made blocks: AI models, web UI, cloud, Telegram…</td></tr>
+    <tr><td>Bricks</td><td>Ready-made blocks: AI models, camera, web UI…</td></tr>
     <tr><td><code>app.yaml</code></td><td>The list of Bricks the App uses</td></tr>
   </table>
 </section>
 
 <section>
-  <span class="chip">Session 1</span>
-  <h2>Two ways to use the UNO Q</h2>
-  <div class="two">
-    <div class="photo hl">
-      <img src="{{IMG:img/arduino/mode-pc-illus.jpg}}" alt="UNO Q connected to a laptop">
-      <div class="cap"><h3>💻 PC Hosted Mode <span class="badge yes">today</span></h3><p>App Lab runs on your <b>laptop</b>; the UNO Q is connected over <b>USB-C</b> (or the network).</p></div>
-    </div>
-    <div class="photo">
-      <img src="{{IMG:img/arduino/mode-sbc-illus.jpg}}" alt="UNO Q as a desktop computer with monitor, keyboard and mouse">
-      <div class="cap"><h3>🖥️ Single-Board Computer <span class="badge no">not today</span></h3><p>The UNO Q <b>is</b> the computer: monitor, keyboard and mouse through a hub.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <span class="chip">Session 1 · Setup A</span>
-  <h2>Direct USB: Blink &amp; Blink LED with UI</h2>
+  <span class="chip">Session 1 · Direct USB</span>
+  <h2>Connect over USB</h2>
   <div class="diagram">{{SVG_USB}}</div>
   <p class="note">One USB-C <b>data</b> cable powers and programs the board.</p>
 </section>
@@ -157,14 +140,24 @@
       <p class="muted">Open the web page and click the button. No code changes.</p>
     </div>
   </div>
-  <p class="note">Update prompt on the board? Click <b>Skip</b>.</p>
+</section>
+
+<section>
+  <span class="chip">Session 1</span>
+  <h2>Connect to Wi-Fi (still on USB)</h2>
+  <div class="rule"><b>One rule: the UNO Q and your laptop on the same network.</b></div>
+  <div class="two" style="margin-top:40px">
+    <div class="card hl"><h3>📱 Your phone hotspot</h3><p>Recommended</p><p class="muted">Laptop and UNO Q both join it</p></div>
+    <div class="card"><h3>📶 Workshop network</h3><p><code>UNOQ</code> · <code>arduinounoq</code></p><p class="muted">If you have no hotspot</p></div>
+  </div>
+  <p class="note">App Lab → click the <b>board name</b> in the status bar → board settings → Wi-Fi</p>
 </section>
 
 <!-- ================= SESSION 2 ================= -->
 <section class="dark divider nobar">
   <p class="num">Session 2 · 30 min</p>
-  <h1>Intro to AI</h1>
-  <p>What machine learning is, and a ready-made model on your camera.</p>
+  <h1>Run an<br>AI model</h1>
+  <p>Connect the camera and run a ready-made example from App Lab.</p>
 </section>
 
 <section>
@@ -241,16 +234,31 @@
 </section>
 
 <section>
-  <span class="chip">Session 2 · Setup B</span>
-  <h2>Camera sessions: network + USB hub</h2>
-  <div class="diagram">{{SVG_HUB}}</div>
+  <span class="chip">Session 2</span>
+  <h2>Two ways to connect · both PC hosted</h2>
+  <table class="t">
+    <tr><th></th><th>Direct USB</th><th>Network</th></tr>
+    <tr><td>UNO Q's USB-C port</td><td>→ your laptop</td><td>→ a powered USB-C hub</td></tr>
+    <tr><td>Power</td><td>from the laptop</td><td>from the hub's adapter</td></tr>
+    <tr><td>App Lab talks over</td><td>the USB cable</td><td><b>Wi-Fi</b>, same network</td></tr>
+    <tr><td>USB camera</td><td>❌ no free port</td><td>✅ on the hub</td></tr>
+    <tr><td>Use it for</td><td>Blink, LEDs, sensors</td><td>anything with the camera</td></tr>
+  </table>
+  <p class="note">App Lab runs on your laptop in both. Only the link to the board changes.</p>
 </section>
 
 <section>
-  <span class="chip">Session 2 · Demo</span>
-  <h2>Object detection on the UNO Q</h2>
+  <span class="chip">Session 2 · Network</span>
+  <h2>Connect the camera</h2>
+  <div class="diagram">{{SVG_HUB}}</div>
+  <p class="note">Unplug USB → hub into the UNO Q → camera into the hub → power into the hub's PD port → pick your board on the network</p>
+</section>
+
+<section>
+  <span class="chip">Session 2 · Example</span>
+  <h2>Run the object detection example</h2>
   <ol class="steps">
-    <li><b>Switch to Setup B</b><span>camera on the hub, App Lab over Wi-Fi</span></li>
+    <li><b>Network connection</b><span>camera on the hub, App Lab over Wi-Fi</span></li>
     <li><b>Inspirations → Detect Objects on Camera</b><span>click Run</span></li>
     <li><b>Open the web page</b><span>point the camera at people, cups, phones…</span></li>
   </ol>
@@ -259,9 +267,9 @@
 
 <!-- ================= SESSION 3 ================= -->
 <section class="dark divider nobar">
-  <p class="num">Session 3 · 15 min</p>
-  <h1>Intro to<br>Edge Impulse</h1>
-  <p>How you make your own model, without writing ML code.</p>
+  <p class="num">Session 3 · 90 min</p>
+  <h1>Train your<br>own model</h1>
+  <p>Rock, paper, scissors: an object detection model built in Edge Impulse.</p>
 </section>
 
 <section>
@@ -269,7 +277,7 @@
   <h2>Why Edge Impulse?</h2>
   <div class="grid4">
     <div class="card"><h3>🧩 Easy</h3><p>All in the browser. No ML experience needed.</p></div>
-    <div class="card"><h3>📱 Phone</h3><p>Scan a QR code and take photos into your project.</p></div>
+    <div class="card"><h3>📋 Clone &amp; improve</h3><p>Start from a public project, add your own photos.</p></div>
     <div class="card"><h3>📏 Made for devices</h3><p>Shows if the model is small and fast enough.</p></div>
     <div class="card hl"><h3>🔌 App Lab</h3><p>Sign in from the Brick. Your model appears there.</p></div>
   </div>
@@ -277,132 +285,79 @@
 
 <section>
   <span class="chip">Session 3</span>
-  <h2>The Edge Impulse flow</h2>
+  <h2>Your model: rock · paper · scissors</h2>
+  <div class="grid3">
+    <div class="card"><h3>✊ <code>rock</code></h3><p>🔴 Red</p></div>
+    <div class="card"><h3>✋ <code>paper</code></h3><p>🟢 Green</p></div>
+    <div class="card"><h3>✌️ <code>scissors</code></h3><p>🔵 Blue</p></div>
+  </div>
+  <p class="callout">Object detection: a box and a label around each hand, like Session 2, with your own model.</p>
+</section>
+
+<section>
+  <span class="chip">Session 3</span>
+  <h2>In Edge Impulse Studio</h2>
+  <ol class="steps">
+    <li><b>Clone the public project</b><span>photos from many hands, boxes already drawn</span></li>
+    <li><b>Data acquisition</b><span>Connect to your computer · laptop camera · ~10 photos per gesture</span></li>
+    <li><b>Labeling queue</b><span>drag a box around the hand · type the label · Save labels</span></li>
+    <li><b>Generate features → Object detection</b><span>YOLO-Pro · medium · Save &amp; train</span></li>
+    <li><b>Model testing</b><span>Classify all · on photos it hasn't seen</span></li>
+  </ol>
+</section>
+
+<section>
+  <span class="chip">Session 3</span>
+  <h2>Why Transfer Learning?</h2>
   <div class="flow">
-    <div class="b"><span class="mono" style="color:var(--teal)">1</span>Collect<small>photos + label</small></div><div class="ar">→</div>
-    <div class="b"><span class="mono" style="color:var(--teal)">2</span>Impulse<small>image size + learning block</small></div><div class="ar">→</div>
-    <div class="b"><span class="mono" style="color:var(--teal)">3</span>Train<small>the model learns</small></div><div class="ar">→</div>
-    <div class="b"><span class="mono" style="color:var(--teal)">4</span>Test<small>live, with your phone</small></div><div class="ar">→</div>
-    <div class="b t"><span class="mono">5</span>Deploy<small>from the App Lab Brick</small></div>
+    <div class="b tl">🧠 YOLO-Pro, pretrained<small>already knows edges, shapes, hands</small></div><div class="ar">+</div>
+    <div class="b">📷 Cloned + your photos<small>rock · paper · scissors</small></div><div class="ar">→</div>
+    <div class="b t">Your model<small>in a few minutes</small></div>
   </div>
-  <div class="flow" style="margin-top:70px">
-    <div class="b tl">Edge Impulse project</div><div class="ar">→</div>
-    <div class="b">Brick: sign in</div><div class="ar">→</div>
-    <div class="b">Download</div><div class="ar">→</div>
-    <div class="b">Brick Configuration</div><div class="ar">→</div>
-    <div class="b t">Run</div>
-  </div>
+  <p class="callout">Don't start from zero: reuse what a big model already knows, and teach it only your gestures.</p>
+</section>
+
+<section>
+  <span class="chip">Session 3</span>
+  <h2>Run it on the UNO Q</h2>
+  <ol class="steps">
+    <li><b>Import <a class="dl" href="../../apps/rps-color-light.zip" download>⬇ rps-color-light.zip</a></b><span>Apps → Create new App ▾ → Import or install App</span></li>
+    <li><b>Video Object Detection Brick → AI Models</b><span>sign in → Connect to Edge Impulse → Download</span></li>
+    <li><b>Brick Configuration</b><span>select your model → Save</span></li>
+    <li><b>Run</b><span>✊ red · ✋ green · ✌️ blue · no hand: off</span></li>
+  </ol>
 </section>
 
 <!-- ================= SESSION 4 ================= -->
 <section class="dark divider nobar">
-  <p class="num">Session 4 · 70 min</p>
-  <h1>Train your<br>own model</h1>
-  <p>An image classifier for one object of your choice.</p>
+  <p class="num">Session 4 · 30 min</p>
+  <h1>Make it act</h1>
+  <p>How a gesture becomes a colour on the RGB LED.</p>
 </section>
 
 <section>
   <span class="chip">Session 4</span>
-  <h2>Two classes</h2>
-  <div class="two">
-    <div class="card hl"><h3>☕ Your object</h3><p>for example <code>cup</code></p><p class="muted">~40 photos: angles, distances, light</p></div>
-    <div class="card"><h3>🫥 background</h3><p>the same scene, <b>nothing</b> in it</p><p class="muted">~40 photos</p></div>
-  </div>
-  <div class="rule"><b>Name the empty class exactly <code>background</code>.</b> The LED alert App lights the LED for every other class.</div>
-</section>
-
-<section>
-  <span class="chip">Session 4</span>
-  <h2>In Edge Impulse Studio</h2>
-  <ol class="steps">
-    <li><b>Data acquisition</b><span>scan the QR code, take photos for each label</span></li>
-    <li><b>Impulse design</b><span>96×96 · Image · Transfer Learning (Images)</span></li>
-    <li><b>Generate features → Save &amp; train</b><span>aim for 85%+ accuracy</span></li>
-    <li><b>Live classification</b><span>test with your phone camera</span></li>
-  </ol>
-</section>
-
-<section>
-  <span class="chip">Session 4</span>
-  <h2>What you'll see in Edge Impulse</h2>
-  <div class="shots">
-    <figure><img src="{{IMG:img/edge-impulse/data-acquisition.png}}" alt=""><figcaption><b>1</b> Data acquisition: photos + labels</figcaption></figure>
-    <figure><img src="{{IMG:img/edge-impulse/create-impulse.png}}" alt=""><figcaption><b>2</b> Create impulse: 96×96 · Image · Transfer Learning</figcaption></figure>
-    <figure><img src="{{IMG:img/edge-impulse/training-results.png}}" alt=""><figcaption><b>3</b> Train: accuracy + confusion matrix</figcaption></figure>
-    <figure><img src="{{IMG:img/edge-impulse/model-testing.png}}" alt=""><figcaption><b>4</b> Model testing: Classify all</figcaption></figure>
-  </div>
-</section>
-
-<section>
-  <span class="chip">Session 4</span>
-  <h2>Run it on the UNO Q</h2>
-  <ol class="steps">
-    <li><b>Import <a class="dl" href="../../apps/edge-ai-classifier.zip" download>⬇ edge-ai-classifier.zip</a></b><span>Apps → Create new App ▾ → Import or install App</span></li>
-    <li><b>Video Image Classification Brick → AI models</b><span>sign in → Connect to Edge Impulse → Download</span></li>
-    <li><b>Brick Configuration</b><span>select your model → Save</span></li>
-    <li><b>Run</b><span>Setup B · show the object, then take it away</span></li>
-  </ol>
-</section>
-
-<!-- ================= SESSION 5 ================= -->
-<section class="dark divider nobar">
-  <p class="num">Session 5 · 30 min</p>
-  <h1>LED alert</h1>
-  <p>Your model sees the object → the LED turns on.</p>
-</section>
-
-<section>
-  <span class="chip">Session 5</span>
-  <h2>Import, select, run</h2>
+  <h2>Sense → infer → decide → act</h2>
   <div class="flow" style="margin-top:0;margin-bottom:50px">
     <div class="b">📷 Camera</div><div class="ar">→</div>
-    <div class="b tl">Your model<small>Python</small></div><div class="ar">→</div>
-    <div class="b o">not background?</div><div class="ar">→</div>
+    <div class="b tl">Your model<small>Linux side</small></div><div class="ar">→</div>
+    <div class="b o">which gesture?<small>Python</small></div><div class="ar">→</div>
     <div class="b">Bridge</div><div class="ar">→</div>
-    <div class="b t">💡 LED on</div>
+    <div class="b t">🔴🟢🔵 RGB LED<small>microcontroller</small></div>
   </div>
 <pre class="snip"><span class="c"># python/main.py</span>
-found = [l <span class="k">for</span> l <span class="k">in</span> classifications <span class="k">if</span> l <span class="k">not in</span> BACKGROUND_LABELS]
-Bridge.call(<span class="s">"control_led"</span>, 1 <span class="k">if</span> found <span class="k">else</span> 0)
+COLORS = {<span class="s">"rock"</span>: 1, <span class="s">"paper"</span>: 2, <span class="s">"scissors"</span>: 3}
+Bridge.call(<span class="s">"set_color"</span>, COLORS[best])
 
 <span class="c">// sketch/sketch.ino</span>
-Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
-  <p class="note">Import <a class="dl" href="../../apps/edge-ai-led-alert.zip" download>⬇ edge-ai-led-alert.zip</a> → select your model in the Brick → Run</p>
-</section>
-
-<!-- ================= SESSION 6 ================= -->
-<section class="dark divider nobar">
-  <p class="num">Session 6 · 35 min</p>
-  <h1>Final project</h1>
-  <p>Smart Camera Intruder Alert: LED + a Telegram photo.</p>
+Bridge.provide_safe(<span class="s">"set_color"</span>, set_color);</pre>
 </section>
 
 <section>
-  <span class="chip">Session 6</span>
-  <h2>Intruder alert via Telegram</h2>
-  <ol class="steps">
-    <li><b>Import <a class="dl" href="../../apps/intruder-alert-via-telegram.zip" download>⬇ intruder-alert-via-telegram.zip</a></b><span>uses a ready-made person model</span></li>
-    <li><b>@BotFather → /newbot</b><span>copy the bot token</span></li>
-    <li><b>Telegram Bot Brick → Brick Configuration</b><span>paste the token</span></li>
-    <li><b>Run, send /start to your bot</b><span>step into frame: 🚨 photo arrives</span></li>
-  </ol>
-</section>
-
-<section>
-  <span class="chip">Session 6</span>
-  <h2>How the intruder alert works</h2>
-  <div class="flow" style="margin-top:0">
-    <div class="b">📷 Camera<small>every frame</small></div><div class="ar">→</div>
-    <div class="b tl">Person model<small>person / non person</small></div><div class="ar">→</div>
-    <div class="b o">Python decides<small>person? → alert</small></div><div class="ar">→</div>
-    <div class="b t">💡 LED + buzzer<small>over the Bridge</small></div><div class="ar">+</div>
-    <div class="b k">📲 Telegram photo<small>max 1 per 30 s</small></div>
-  </div>
-  <div class="grid3" style="margin-top:60px">
-    <div class="card"><h3>🔒 Private</h3><p>The model runs on the UNO Q. Only the alert photo leaves the board.</p></div>
-    <div class="card"><h3>💬 /start · /stop</h3><p>Your chat registers itself. No chat ID in the code.</p></div>
-    <div class="card hl"><h3>🔁 Your model</h3><p>Swap in your Session 4 model and change two label names.</p></div>
-  </div>
+  <span class="chip">Session 4</span>
+  <h2>Get the complete App</h2>
+  <div class="dls"><a class="dl" href="../../apps/rps-color-light.zip" download>⬇ rps-color-light.zip</a></div>
+  <p class="note">Python · sketch · web page · Bricks. Import it in App Lab: Apps → Create new App ▾ → Import or install App</p>
 </section>
 
 <!-- LOOP -->
@@ -412,7 +367,7 @@ Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
     <div><b>👁️ Sense</b>USB camera</div>
     <div><b>🧠 Infer</b>your Edge Impulse model, on the board</div>
     <div><b>🤔 Decide</b>Python</div>
-    <div><b>💡 Act</b>LED · Telegram photo</div>
+    <div><b>💡 Act</b>the RGB LED, over the Bridge</div>
   </div>
 </section>
 
@@ -422,7 +377,6 @@ Bridge.provide_safe(<span class="s">"control_led"</span>, control_led);</pre>
   <p class="sub">Keep building: train a model for your own idea.</p>
   <div class="endlinks">
     <div><b>Workshop</b>salmanfarisvp.com/workshops/unoq-physical-ai</div>
-    <div><b>Bootcamp</b>docs.edgeaicamp.in</div>
   </div>
   <div class="qrbox">
     <img src="{{IMG:img/linkedin-qr.svg}}" alt="QR code to Salman Faris on LinkedIn">

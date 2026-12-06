@@ -1,117 +1,82 @@
 ---
-title: 2. Intro to AI
+title: 2. Run an AI Model
 ---
 
-# Session 2: Intro to AI (30 min)
+# Session 2: Run an AI Model (30 min)
 
-What machine learning is, why we run it on the device, and then a ready-made AI model running on **your** UNO Q camera.
+**Goal:** connect the USB camera and run a ready-made AI example from App Lab, computed on the UNO Q.
 
 ---
 
 ## What is Machine Learning?
 
-<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vRoNieVwXZl5x2H3k-8hAxuYs-X58Sbo5dSiXJhQxcF93FZ3hotvjPcECiZcbg-Vwgpc1rmOQjCwNC1/embed?start=false&loop=false&delayms=15000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
-
 | Normal code | Machine learning |
 |---|---|
 | You write the rules: `if temperature > 30: fan_on()` | You give **examples**, and the computer learns the rules |
-| Works when rules are simple | Works when rules are hard to write down: "is this a cup or a bottle?" |
+| Works when rules are simple | Works when rules are hard to write: "is this a cup or a bottle?" |
 | Exact answers | Answers with a **confidence**: `cup 0.92` |
 
+A model is **trained** once on a computer, then runs on the device all the time. Running it **on the device** (Edge AI) means no round trip to a server, the image never leaves the board, and it works offline.
+
 ---
 
-## How Humans Learn vs. How Machines Learn
+## Two Ways to Connect the UNO Q
 
-Machine learning works a lot like the way a child learns.
+In both, App Lab runs on your laptop (**PC hosted**). Only the link between laptop and board changes.
 
-| | 1. Training | 2. Using what it learned |
+| Direct USB (Session 1) | Network (from now on) |
+|---|---|
+| ![Direct USB connection: laptop connected to the UNO Q with one USB-C cable](/img/setup/mode-usb.svg) | ![Network connection: laptop on Wi-Fi, UNO Q on a powered USB-C hub with the power adapter and USB camera](/img/setup/mode-network-hub.svg) |
+
+| | **Direct USB** | **Network** |
 |---|---|---|
-| 👶 **Human** | A parent shows examples: *"This is a dog"* 🐶, *"This is a cat"* 🐱 | The child sees a new animal and says **"Dog!"** |
-| 💻 **Machine** | We show the model photos **labelled** `dog` and `cat` | **Inference**: the model sees a new photo and says **`dog 0.94`** |
+| Board's USB-C port goes to | Your laptop | A powered **USB-C hub** |
+| Power comes from | The laptop | The hub's power adapter |
+| App Lab talks to the board over | The USB cable | **Wi-Fi** (same network as the laptop) |
+| USB camera | ❌ No free port | ✅ Plugs into the hub |
+| Use it for | Blink, LEDs, sensors | Anything with the **camera** |
 
-Same idea: **learn from examples, then recognise new things**. In Session 4 *you* are the parent: you show the model labelled photos of your object.
-
----
-
-## What is Embedded ML (Edge AI)?
-
-<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQ6edxSKFZSjDa2FXCnnThKWLVfhkU8xe1FQV0UkIAHU5bE_sCvSfJ57JZj5qj5HsH8kxYRT9QCShg0/embed?start=false&loop=false&delayms=15000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
-
-A model is used in two phases:
-
-```
-  TRAINING (in the cloud, once)                 INFERENCE (on the device, all the time)
-  Labelled images  →  Model  ───────────────►   Camera  →  Model on the UNO Q  →  "cup 0.92"
-```
-
-Running the model **on the device** instead of the cloud gives you:
-
-| | |
-|---|---|
-| ⚡ **Speed** | No round trip to a server |
-| 🔒 **Privacy** | The image never leaves the board |
-| 📴 **Offline** | Works without internet |
-| 💰 **Cost** | No cloud bill per prediction |
+The UNO Q has **one** USB-C port. The camera needs it, so the hub shares it: power in, camera in, and the board stays reachable over Wi-Fi.
 
 ---
 
-## Classification vs. Object Detection
+## Step 1: Switch to the Network connection
 
-| Image classification | Object detection |
-|---|---|
-| "What is in this picture?" | "What is in it, and **where**?" |
-| One label for the whole image | A label **and a box** for every object |
-| You train one in Session 4 | You run one now |
+Check first: the UNO Q and your laptop are on the same Wi-Fi network ([Session 1, Step 2](/arduino-uno-q#step-2-connect-to-wi-fi)).
 
----
-
-## Switch to Setup B: Network + USB hub
-
-The camera needs the UNO Q's only USB-C port, so from now on the board connects to your laptop over **Wi-Fi**.
-
-![Setup B: laptop on Wi-Fi, UNO Q connected to a powered USB-C hub with the power adapter and USB camera](/img/setup/mode-network-hub.svg)
-
-1. **Connect the UNO Q to Wi-Fi (still on USB).** In App Lab, open the board settings and join the **same Wi-Fi network as your laptop**. Skip this if you already did it in Session 1.
-2. **Unplug** the USB-C cable between the laptop and the UNO Q.
-3. **Plug the hub into the UNO Q's USB-C port.**
-4. **Plug the USB camera** into a USB-A port on the hub.
-5. **Plug the power adapter** into the hub's **PD / power** port. The UNO Q powers on.
-6. Wait about a minute for the board to boot and join Wi-Fi.
-7. In App Lab, click the **board name** in the bottom status bar to open the board list.
-
-   ![App Lab status bar with the board selector highlighted](/img/app-lab/statusbar-board.png)
-
-8. Select your **UNO Q on the network** and enter the board password if asked.
+1. **Unplug** the USB-C cable between the laptop and the UNO Q.
+2. **Plug the hub** into the UNO Q's USB-C port.
+3. **Plug the USB camera** into a USB-A port on the hub.
+4. **Plug the power adapter** into the hub's **PD / power** port. The UNO Q powers on.
+5. Wait about a minute for the board to start and join Wi-Fi.
+6. In App Lab, click the **board name** in the bottom status bar and select **your UNO Q on the network**. Enter the board password if asked.
 
    ![App Lab board selection: boards connected over USB or on your network](/img/app-lab/board-selection.png)
 
 :::tip
-Board not on the list? Check that the laptop and the UNO Q are on the **same Wi-Fi network**. If it still doesn't appear, connect over USB again and check the board's Wi-Fi settings.
+Board not on the list? Your laptop and board are probably on different networks. Plug the USB cable back in, check the board's Wi-Fi, and try again. More in [Troubleshooting](/troubleshooting#board-and-connection).
 :::
 
 ---
 
-## Demo: Object Detection on the UNO Q
+## Step 2: Run the object detection example
 
-App Lab has a ready-made object detection model. Run it on the camera connected to your UNO Q.
-
-1. Check you are in **Setup B**: the camera is on the hub and App Lab is connected over the network.
-2. In App Lab, open **Learn and explore** → **Inspirations** → **Detect Objects on Camera**.
-3. Click **Run** (top right) and wait for the App to start.
+1. In App Lab, open **Learn and explore** → **Inspirations** → **Detect Objects on Camera**.
+2. Click **Run** (top right) and wait for the App to start. The first run can take a few minutes.
 
    ![The Run button in App Lab](/img/app-lab/run-button.png)
 
-4. Open the web page link App Lab shows.
-5. Point the camera at people, a cup, a phone, a bottle…
+3. Open the web page link App Lab shows.
+4. Point the camera at people, a cup, a phone, a bottle…
 
-You see a box and a label with a confidence score around each object. All of it is computed **on the UNO Q**.
+Each object gets a **box**, a **label** and a **confidence**, all computed **on the UNO Q**. This is **object detection**: what is in the picture, and where. In Session 3 you train your **own** object detection model: one that finds ✊ rock, ✋ paper and ✌️ scissors.
 
 ---
 
-## Your Turn
+## ✅ Check
 
-- [ ] The object detection example runs and draws boxes on the camera feed.
-- [ ] Find an object the model does **not** know. What happens?
-- [ ] Move an object far away. When does the confidence drop?
+- [ ] App Lab is connected to the UNO Q over the **network**, with the camera on the hub.
+- [ ] The example draws boxes on the camera feed.
+- [ ] Try an object the model doesn't know. What happens?
 
-Next: [Intro to Edge Impulse](/edge-impulse)
+Next: [Train Your Own Model](/train-your-model)

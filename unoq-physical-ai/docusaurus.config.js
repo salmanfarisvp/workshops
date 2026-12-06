@@ -67,17 +67,12 @@ const config = {
             position: 'left',
             label: 'Workshop',
           },
-          {
-            href: 'https://docs.edgeaicamp.in',
-            label: 'docs.edgeaicamp.in',
-            position: 'right',
-          },
         ],
       },
       footer: {
         style: 'dark',
         links: [],
-        copyright: `Copyright © ${new Date().getFullYear()} Edge AI Camp.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Salman Faris.`,
       },
       prism: {
         theme: prismThemes.github,

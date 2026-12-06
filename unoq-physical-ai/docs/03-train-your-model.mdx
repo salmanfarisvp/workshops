@@ -1,0 +1,147 @@
+---
+title: 3. Train Your Own Model
+---
+
+# Session 3: Train Your Own Model (90 min)
+
+**Goal:** clone a rock-paper-scissors project in **Edge Impulse**, add your own photos, train an object detection model, and run it on the UNO Q.
+
+---
+
+## What is Edge Impulse?
+
+[Edge Impulse](https://studio.edgeimpulse.com) is a website where you build ML models for small devices, without writing ML code. App Lab downloads your model from it straight to the UNO Q.
+
+```
+  1. Clone  →  2. Add photos  →  3. Draw boxes  →  4. Train  →  5. Test  →  6. Run on the UNO Q
+```
+
+You train an **object detection** model, like the one in Session 2: it finds each hand and draws a box with a label.
+
+| Label | Gesture | LED |
+|---|---|---|
+| `rock` | ✊ | 🔴 Red |
+| `paper` | ✋ | 🟢 Green |
+| `scissors` | ✌️ | 🔵 Blue |
+
+---
+
+## Step 1: Clone the project
+
+The starter project already has photos of rock, paper and scissors from many hands, with boxes drawn. You add **your** hand and **your** table, so the model works for you.
+
+1. Log in to **[studio.edgeimpulse.com](https://studio.edgeimpulse.com)**.
+2. Open the **[Rock Paper Scissors public project](https://studio.edgeimpulse.com/public/903134/live)**.
+3. Click **Clone this project** and wait for your copy to open.
+
+---
+
+## Step 2: Add your photos
+
+Edge Impulse can take photos straight from your laptop's camera, in the browser. Nothing to install.
+
+1. Open **Data acquisition**.
+2. Click **Connect a device** → **Connect to your computer**. Allow the camera when the browser asks.
+3. Take **about 10 photos of each gesture**: ✊ rock, ✋ paper, ✌️ scissors. Move your hand around, closer and further, left and right.
+
+:::tip[Laptop camera or USB camera?]
+Your **laptop's camera** is the easiest: it just works. For the best results on the board, you can plug the **USB camera** into the laptop instead, so the photos look like what the UNO Q will see. If the browser still uses the laptop camera, pick the USB camera in the browser's camera setting for the page (camera icon in the address bar) and reload. Plug it back into the hub afterwards.
+:::
+
+:::tip
+Variety beats quantity. Use both hands, change the angle, and include your own table in the background.
+:::
+
+---
+
+## Step 3: Draw the boxes
+
+Object detection needs to know **where** the hand is, not just what it is.
+
+1. In **Data acquisition**, open the **Labeling queue**. Your new photos are waiting there.
+2. For each photo, **drag a box** tightly around the hand and type its label: `rock`, `paper` or `scissors`.
+3. Click **Save labels**. The next photo opens.
+
+:::tip
+If Edge Impulse suggests a box (for example by tracking it from the last photo), check it, fix it if needed, and save. This makes labelling much faster.
+:::
+
+---
+
+## Step 4: Train
+
+1. Open **Impulse design** → **Create impulse**. The clone already has it set up: **Image data**, an **Image** block, and an **Object detection** block. Nothing to change.
+2. Open **Image** and click **Generate features**, so your new photos are included.
+3. Open **Object detection**. Check the model is **YOLO-Pro**, size **medium**, as in the starter project.
+4. Click **Save & train** and wait a few minutes.
+
+:::info[Why Transfer Learning?]
+YOLO-Pro starts from a model already trained on many thousands of images, so it already knows edges, shapes and hands. You only teach it **rock, paper and scissors**. That's why a few hundred photos and a few minutes of training are enough, instead of a huge dataset and hours.
+:::
+
+<details>
+<summary>Optional: read your results</summary>
+
+- The **score** at the top shows how well the boxes match. Higher is better.
+- The **confusion matrix** shows which gestures get mixed up. Rock and scissors are often confused: add more photos of the one that's weaker.
+- **On-device performance** estimates how fast the model runs and how much memory it needs.
+
+</details>
+
+---
+
+## Step 5: Test
+
+1. Open **Model testing** and click **Classify all**. The model is checked on photos it has never seen.
+2. If you used the USB camera on your laptop, plug it back into the **hub**.
+
+---
+
+## Step 6: Run it on the UNO Q
+
+### Import the App
+
+**[Download `rps-color-light.zip`](pathname:///apps/rps-color-light.zip)**
+
+1. In App Lab, open **Apps**, click the arrow on **Create new App**, and choose **Import or install App**.
+
+   ![App Lab Apps page: Create new App menu with Import or install App highlighted](/img/app-lab/import-app.png)
+
+2. Select `rps-color-light.zip` and open **Rock Paper Scissors Light** from **My Apps**.
+
+### Select your model
+
+1. Under **Bricks**, click **Video Object Detection** → **AI Models**.
+
+   ![The Video Object Detection Brick's AI Models tab in App Lab](/img/app-lab/ai-models-tab.png)
+
+2. Sign in with your **Arduino** account, then **Connect to Edge Impulse**.
+3. Find your rock-paper-scissors model and click **Download**.
+4. Open **Brick Configuration**, select your model, and click **Save**.
+
+### Run
+
+1. Check App Lab is connected over the **network**, with the camera on the hub.
+2. Click **Run** and open the web page link.
+3. Show ✊ rock: a box appears around your hand and the RGB LED turns **red**. ✋ paper: **green**. ✌️ scissors: **blue**. Hide your hand: the LED turns off.
+
+<details>
+<summary>Optional: the same model in the Session 2 example</summary>
+
+Your model works in any App with a **Video Object Detection** Brick. In **Inspirations**, open **Detect Objects on Camera**, make a copy of it, select your model in its Brick, and click **Run**. Same App, new model: it now finds hands instead of cups and people.
+
+</details>
+
+---
+
+## ✅ Check
+
+- [ ] Your cloned project has your own photos, with boxes, for all three gestures.
+- [ ] The web page shows boxes labelled `rock`, `paper` or `scissors`, computed on the UNO Q.
+- [ ] The RGB LED turns red, green and blue.
+
+:::tip[Short on time?]
+Skip Steps 2 and 3: train the cloned project as it is, and run that model. It works, just less well for your hand and your table. See [Troubleshooting](/troubleshooting#your-model).
+:::
+
+Next: [Make It Act](/led-alert)
